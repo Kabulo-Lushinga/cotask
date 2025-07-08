@@ -1,0 +1,79 @@
+<template>
+  <div class="flex flex-col items-center justify-center min-h-screen bg-cover bg-center" style="background-image: url('/images/bg.jpg')">
+    
+    <!-- 👋 Welcome Heading OUTSIDE the card -->
+    <h2 class="text-center text-3xl font-bold drop-shadow mb-8">Welcome to CoTask</h2>
+    
+    <!-- 💳 Login Card -->
+    <div class="bg-white/80 backdrop-blur-md p-10 rounded-xl shadow-2xl w-full max-w-xl border border-gray-300">
+      <h3 class="text-center text-2xl font-semibold mb-6 text-black-700">Login</h3>
+
+      <form @submit.prevent="handleLogin">
+        <input
+          v-model="email"
+          type="email"
+          placeholder="Email"
+          class="w-full mb-4 p-2 border border-gray-500 rounded"
+          required
+        />
+        <input
+          v-model="password"
+          type="password"
+          placeholder="Password"
+          class="w-full mb-4 p-2 border border-gray-500 rounded"
+          required
+        />
+        <button
+          type="submit"
+          class="w-full bg-slate-950 text-white p-2 rounded hover:bg-slate-800 transition mb-4"
+        >
+          Login
+        </button>
+
+        <div class="flex justify-between text-sm text-gray-600 mt-4">
+          <router-link to="/forgot-password" class="hover:underline">Forgot password?</router-link>
+          <router-link to="/register" class="hover:underline">Register</router-link>
+        </div>
+
+        <div class="relative my-4">
+  <div class="absolute inset-0 flex items-center">
+    <div class="w-full border-t border-gray-400"></div>
+  </div>
+  <div class="relative flex justify-center text-sm">
+    <span class="bg-white px-2 text-gray-600">Or continue with</span>
+  </div>
+</div>
+
+<button
+  type="button"
+  @click="loginWithGoogle"
+  class="w-full flex items-center justify-center gap-2 bg-white border border-gray-400 text-gray-800 p-3 rounded hover:bg-gray-50 transition"
+>
+  <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5" />
+  <span>Continue with Google</span>
+</button>
+
+      </form>
+      
+    </div>
+  </div>
+</template>
+
+
+
+<script setup>
+import { ref } from 'vue'
+import AuthService from '../../services/AuthService'
+
+const email = ref('')
+const password = ref('')
+
+const handleLogin = async () => {
+  const res = await AuthService.login({ email: email.value, password: password.value })
+  console.log('Login response:', res.data)
+}
+</script>
+
+<style scoped>
+/* No custom styles needed; Tailwind utility classes are used directly in the template */
+</style>
