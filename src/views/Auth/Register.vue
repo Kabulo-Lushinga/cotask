@@ -9,6 +9,16 @@
       <h3 class="text-center text-2xl font-semibold mb-6 text-black-700">Register</h3>
 
       <form @submit.prevent="handleRegister">
+        <!-- Success -->
+        <p v-if="successMessage" class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 text-sm">
+          {{ successMessage }}
+        </p>
+
+        <!-- Error -->
+        <p v-if="errorMessage" class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 text-sm">
+          {{ errorMessage }}
+        </p>
+
         <input
           v-model="email"
           type="email"
@@ -41,7 +51,7 @@
         <!-- Link to Login -->
         <p class="text-sm text-gray-600 text-center mt-4">
           Already have an account?
-          <router-link to="/login" class="text-slate-800 font-medium hover:underline">Login here</router-link>
+          <router-link to="/login" class="text-slate-800 font-medium hover">Login</router-link>
         </p>
       </form>
     </div>
@@ -51,13 +61,39 @@
 <script setup>
 import { ref } from 'vue'
 import AuthService from '../../services/AuthService'
+import { useRouter } from 'vue-router'
 
 const email = ref('')
 const password = ref('')
+const router = useRouter()
+const successMessage = ref('')
+const errorMessage = ref('')
+const confirmPassword = ref('')
 
 const handleRegister = async () => {
-  const res = await AuthService.register({ email: email.value, password: password.value })
-  console.log('Register response:', res.data)
+  if (password.value !== confirmPassword.value) {
+    errorMessage.value = "Passwords don't match"
+    return
+  }
+
+  try {
+    const res = await AuthService.register({
+      email: email.value,
+      password: password.value,
+    })
+
+    successMessage.value = 'Account created! Redirecting...'
+    
+    // Auto-login (optional: depends on backend)
+    await AuthService.login({ email: email.value, password: password.value })
+
+    // Redirect after delay
+    setTimeout(() => {
+      router.push('/dashboard') // or your desired route
+    }, 2000)
+  } catch (err) {
+    errorMessage.value = err.response?.data?.message || 'Registration failed.'
+  }
 }
 </script>
 

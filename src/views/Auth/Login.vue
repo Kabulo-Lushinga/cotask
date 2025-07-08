@@ -31,8 +31,8 @@
         </button>
 
         <div class="flex justify-between text-sm text-gray-600 mt-4">
-          <router-link to="/forgot-password" class="hover:underline">Forgot password?</router-link>
-          <router-link to="/register" class="hover:underline">Register</router-link>
+          <router-link to="/forgot-password" class="hover">Forgot password?</router-link>
+          <router-link to="/register" class="text-slate-800 font-medium hover">Register</router-link>
         </div>
 
         <div class="relative my-4">
@@ -44,17 +44,16 @@
   </div>
 </div>
 
-<button
-  type="button"
-  @click="loginWithGoogle"
-  class="w-full flex items-center justify-center gap-2 bg-white border border-gray-400 text-gray-800 p-3 rounded hover:bg-gray-50 transition"
->
-  <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5" />
-  <span>Continue with Google</span>
-</button>
+      <button
+        type="button"
+        @click="loginWithGoogle"
+        class="w-full flex items-center justify-center gap-2 bg-white border border-gray-400 text-gray-800 p-3 rounded hover:bg-gray-50 transition"
+      >
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5" />
+        <span>Continue with Google</span>
+      </button>
 
       </form>
-      
     </div>
   </div>
 </template>
