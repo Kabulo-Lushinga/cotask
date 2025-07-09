@@ -1,0 +1,167 @@
+<template>
+  <!-- Mobile Header -->
+  <div class="md:hidden bg-slate-900 text-white p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold">CoTask</h1>
+    <button @click="isOpen = !isOpen" class="text-white">
+      <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <transition name="slide">
+    <aside
+      v-if="isOpen || isDesktop"
+      class="w-64 bg-slate-900 border-r h-screen fixed md:static z-50 text-white"
+    >
+      <!-- App Name -->
+      <div class="p-6 border-b border-slate-700">
+        <h1 class="text-xl font-bold tracking-wide">CoTask</h1>
+      </div>
+
+      <!-- User Info -->
+      <div class="p-4 border-b border-slate-700 flex items-center gap-3">
+        <img
+          :src="avatar"
+          alt="User Avatar"
+          class="w-10 h-10 rounded-full object-cover border border-slate-700"
+        />
+        <div>
+          <p class="font-semibold text-white text-sm">{{ username }}</p>
+          <p class="text-gray-400 text-xs capitalize">{{ role }}</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="mt-4">
+        <ul class="space-y-1">
+          <li v-for="item in navLinks" :key="item.name">
+            <router-link
+              :to="item.path"
+              class="flex items-center px-6 py-2 text-sm rounded transition"
+              :class="isActive(item.path)
+                ? 'bg-slate-700 font-semibold'
+                : 'hover:bg-slate-800 text-white/90'"
+              @click="handleCloseOnMobile"
+            >
+              <span class="material-icons-outlined text-base mr-3">{{ item.icon }}</span>
+              {{ item.name }}
+            </router-link>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Collapsible Reports -->
+      <div class="mt-6 px-6">
+        <button
+          @click="collapse.reports = !collapse.reports"
+          class="w-full text-left flex items-center justify-between text-sm text-white/80 hover:text-white"
+        >
+          <span><span class="material-icons-outlined text-sm mr-2">folder</span> Reports</span>
+          <span class="material-icons-outlined text-xs">
+            {{ collapse.reports ? 'expand_less' : 'expand_more' }}
+          </span>
+        </button>
+        <transition name="fade">
+          <ul v-if="collapse.reports" class="mt-2 ml-5 space-y-1 text-sm text-white/70">
+            <li><router-link to="/admin/reports/weekly" class="hover:text-white">Weekly</router-link></li>
+            <li><router-link to="/admin/reports/monthly" class="hover:text-white">Monthly</router-link></li>
+          </ul>
+        </transition>
+      </div>
+
+      <!-- Logout -->
+      <div class="absolute bottom-4 px-6">
+        <button
+          @click="handleLogout"
+          class="flex items-center text-red-400 hover:text-white hover:bg-red-600 px-4 py-2 rounded transition"
+        >
+          <span class="material-icons-outlined mr-2">logout</span> Logout
+        </button>
+      </div>
+    </aside>
+  </transition>
+</template>
+
+<script setup>
+import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+
+const router = useRouter()
+const route = useRoute()
+const isOpen = ref(false)
+const isDesktop = ref(window.innerWidth >= 768)
+const collapse = ref({ reports: false })
+
+const handleResize = () => {
+  isDesktop.value = window.innerWidth >= 768
+  if (isDesktop.value) isOpen.value = true
+}
+onMounted(() => {
+  window.addEventListener('resize', handleResize)
+  handleResize()
+})
+onUnmounted(() => window.removeEventListener('resize', handleResize))
+
+const handleCloseOnMobile = () => {
+  if (!isDesktop.value) isOpen.value = false
+}
+
+const handleLogout = () => {
+  localStorage.clear()
+  router.push('/login')
+}
+
+const role = localStorage.getItem('role') || 'guest'
+const username = localStorage.getItem('username') || 'John Doe'
+const avatar =
+  localStorage.getItem('avatar') ||
+  'https://ui-avatars.com/api/?name=' + encodeURIComponent(username)
+
+const isActive = (path) => route.path === path
+
+const navLinks = computed(() => {
+  switch (role) {
+    case 'admin':
+      return [
+        { name: 'Dashboard', path: '/admin', icon: 'dashboard' },
+        { name: 'Employees', path: '/admin/employees', icon: 'people' },
+      ]
+    case 'supervisor':
+      return [
+        { name: 'Dashboard', path: '/supervisor', icon: 'dashboard' },
+        { name: 'Team Tasks', path: '/supervisor/tasks', icon: 'assignment' },
+      ]
+    case 'employee':
+      return [
+        { name: 'Dashboard', path: '/employee', icon: 'dashboard' },
+        { name: 'My Tasks', path: '/employee/tasks', icon: 'check_circle' },
+      ]
+    default:
+      return []
+  }
+})
+</script>
+
+<style scoped>
+.material-icons-outlined {
+  font-family: 'Material Icons Outlined';
+}
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease;
+}
+.slide-enter-from {
+  transform: translateX(-100%);
+}
+.slide-leave-to {
+  transform: translateX(-100%);
+}
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>

@@ -1,19 +1,84 @@
 import { createRouter, createWebHistory } from 'vue-router'
+
+// Public views
 import Home from '../views/Home.vue'
 import About from '../views/About.vue'
-import Login from '../views/Auth/Login.vue' // Assuming you have a Login component
-import Register from '../views/Auth/Register.vue' // Assuming you have a Register component
+import Login from '../views/Auth/Login.vue'
+import Register from '../views/Auth/Register.vue'
+
+// Dashboards
+import AdminDashboard from '../views/Dashboard/AdminDashboard.vue'
+import SupervisorDashboard from '../views/Dashboard/SupervisorDashboard.vue'
+import EmployeeDashboard from '../views/Dashboard/EmployeeDashboard.vue'
 
 const routes = [
   { path: '/', name: 'Home', component: Home },
   { path: '/about', name: 'About', component: About },
-  { path: '/login', name: 'Login', component: Login },
-  { path: '/register', name: 'Register', component: Register }
+  { path: '/login', name: 'Login', component: Login, meta: { guestOnly: true } },
+  { path: '/register', name: 'Register', component: Register, meta: { guestOnly: true } },
+
+  // Admin
+  {
+    path: '/admin',
+    name: 'AdminDashboard',
+    component: AdminDashboard,
+    meta: { requiresAuth: true, role: 'admin' },
+  },
+
+  // Supervisor
+  {
+    path: '/supervisor',
+    name: 'SupervisorDashboard',
+    component: SupervisorDashboard,
+    meta: { requiresAuth: true, role: 'supervisor' },
+  },
+
+  // Employee
+  {
+    path: '/employee',
+    name: 'EmployeeDashboard',
+    component: EmployeeDashboard,
+    meta: { requiresAuth: true, role: 'employee' },
+  },
+
+  // Catch-all 404
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/',
+  },
 ]
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
 })
+
+// router.beforeEach((to, from, next) => {
+//   const token = localStorage.getItem('token')
+//   const role = localStorage.getItem('role') // 'admin', 'supervisor', 'employee'
+
+//   // If route requires auth but no token
+//   if (to.meta.requiresAuth && !token) {
+//     return next('/login')
+//   }
+
+//   // If route has a specific role but user doesn't match
+//   if (to.meta.role && role !== to.meta.role) {
+//     // Redirect to correct dashboard
+//     if (role === 'admin') return next('/admin')
+//     if (role === 'supervisor') return next('/supervisor')
+//     if (role === 'employee') return next('/employee')
+//     return next('/login')
+//   }
+
+//   // If logged in and trying to access login/register
+//   if (to.meta.guestOnly && token) {
+//     if (role === 'admin') return next('/admin')
+//     if (role === 'supervisor') return next('/supervisor')
+//     if (role === 'employee') return next('/employee')
+//   }
+
+//   next()
+// })
 
 export default router
