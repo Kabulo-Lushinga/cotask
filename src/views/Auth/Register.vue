@@ -19,6 +19,16 @@
           {{ errorMessage }}
         </p>
 
+        <!-- 🆕 Name -->
+        <input
+          v-model="name"
+          type="text"
+          placeholder="Full Name"
+          class="w-full mb-4 p-2 border border-gray-500 rounded"
+          required
+        />
+
+        <!-- Email -->
         <input
           v-model="email"
           type="email"
@@ -60,43 +70,47 @@
 
 <script setup>
 import { ref } from 'vue'
-import AuthService from '../../services/AuthService'
+import { useAuthStore } from '../../stores/Auth/AuthStore'
 import { useRouter } from 'vue-router'
 
+const name = ref('')
 const email = ref('')
 const password = ref('')
-const router = useRouter()
+const confirmPassword = ref('')
 const successMessage = ref('')
 const errorMessage = ref('')
-const confirmPassword = ref('')
+
+const auth = useAuthStore()
+const router = useRouter()
 
 const handleRegister = async () => {
+  errorMessage.value = ''
+  successMessage.value = ''
+
   if (password.value !== confirmPassword.value) {
     errorMessage.value = "Passwords don't match"
     return
   }
 
   try {
-    const res = await AuthService.register({
+    await auth.register({
+      name: name.value, // ⬅️ Added name
       email: email.value,
       password: password.value,
     })
 
     successMessage.value = 'Account created! Redirecting...'
-    
-    // Auto-login (optional: depends on backend)
-    await AuthService.login({ email: email.value, password: password.value })
 
-    // Redirect after delay
     setTimeout(() => {
-      router.push('/dashboard') // or your desired route
-    }, 2000)
+      router.push(`/${auth.userRole}`)
+    }, 1500)
   } catch (err) {
-    errorMessage.value = err.response?.data?.message || 'Registration failed.'
+    console.error('Register error:', err)
+    errorMessage.value = err?.response?.data?.error || err?.message || 'Registration failed.'
   }
 }
 </script>
 
 <style scoped>
-/* No custom styles needed since Tailwind classes are used directly */
+/* Tailwind handles all styling */
 </style>

@@ -6,7 +6,7 @@
     
     <!-- 💳 Login Card -->
     <div class="bg-white/80 backdrop-blur-md p-10 rounded-xl shadow-2xl w-full max-w-xl border border-gray-300">
-      <h3 class="text-center text-2xl font-semibold mb-6 text-black-700">Login</h3>
+      <h3 class="text-center text-2xl font-semibold mb-6 text-gray-700">Login</h3>
 
       <form @submit.prevent="handleLogin">
         <input
@@ -62,15 +62,34 @@
 
 <script setup>
 import { ref } from 'vue'
-import AuthService from '../../services/AuthService'
+import { useAuthStore } from '../../stores/Auth/AuthStore'
+import { useRouter } from 'vue-router'
 
-const email = ref('')
-const password = ref('')
+const email = ref('');
+const password = ref('');
+const auth = useAuthStore();
+const router = useRouter();
 
 const handleLogin = async () => {
-  const res = await AuthService.login({ email: email.value, password: password.value })
-  console.log('Login response:', res.data)
-}
+  try {
+    await auth.login({ email: email.value, password: password.value });
+    router.push(`/${auth.userRole}`);
+  } catch (err) {
+    console.error('Login error:', err);
+    const message = err?.response?.data?.message || err?.message || 'Login failed';
+    alert(`Login failed: ${message}`);
+  }
+};
+
+const loginWithGoogle = async () => {
+  try {
+    await auth.loginWithGoogle();
+    router.push(`/${auth.userRole}`);
+  } catch (err) {
+    alert('Google login failed: ' + (err.response?.data?.message || err.message));
+  }
+};
+
 </script>
 
 <style scoped>
