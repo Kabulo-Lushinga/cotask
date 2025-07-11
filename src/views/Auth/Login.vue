@@ -25,7 +25,7 @@
         />
         <button
           type="submit"
-          class="w-full bg-slate-950 text-white p-2 rounded hover:bg-slate-800 transition mb-4"
+          class="w-full bg-slate-800 text-white p-2 rounded hover:bg-slate-900 transition mb-4"
         >
           Login
         </button>
