@@ -54,7 +54,14 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
-  const role = localStorage.getItem('role') // 'admin', 'supervisor', 'employee'
+let role = null
+  // Attempt to parse user role from localStorage
+try {
+  const user = JSON.parse(localStorage.getItem('user'))
+  role = user?.role
+} catch (e) {
+  console.warn('Failed to parse user from localStorage', e)
+}
 
   // If route requires auth but no token
   if (to.meta.requiresAuth && !token) {

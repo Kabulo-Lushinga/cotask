@@ -6,7 +6,7 @@
     
     <!-- Registration Card -->
     <div class="bg-white/80 backdrop-blur-md p-10 rounded-xl shadow-2xl w-full max-w-xl border border-gray-300">
-      <h3 class="text-center text-2xl font-semibold mb-6 text-black-700">Register</h3>
+      <h3 class="text-center text-2xl font-semibold mb-6 text-black-900">Register</h3>
 
       <form @submit.prevent="handleRegister">
         <!-- Success -->
@@ -19,7 +19,7 @@
           {{ errorMessage }}
         </p>
 
-        <!-- 🆕 Name -->
+        <!-- Name -->
         <input
           v-model="name"
           type="text"
@@ -82,33 +82,35 @@ const errorMessage = ref('')
 
 const auth = useAuthStore()
 const router = useRouter()
-
 const handleRegister = async () => {
-  errorMessage.value = ''
   successMessage.value = ''
+  errorMessage.value = ''
 
   if (password.value !== confirmPassword.value) {
+    successMessage.value = ''
     errorMessage.value = "Passwords don't match"
     return
   }
 
   try {
     await auth.register({
-      name: name.value, // ⬅️ Added name
+      name: name.value,
       email: email.value,
       password: password.value,
     })
 
+    errorMessage.value = '' // clear just in case
     successMessage.value = 'Account created! Redirecting...'
 
     setTimeout(() => {
       router.push(`/${auth.userRole}`)
     }, 1500)
   } catch (err) {
-    console.error('Register error:', err)
+    successMessage.value = '' // clear just in case
     errorMessage.value = err?.response?.data?.error || err?.message || 'Registration failed.'
   }
 }
+
 </script>
 
 <style scoped>
