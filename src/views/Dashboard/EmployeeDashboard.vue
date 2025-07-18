@@ -2,7 +2,6 @@
   <div class="flex h-screen bg-gray-50">
     <Sidebar />
     <div class="flex-1 flex flex-col">
-      <Topbar />
       <main class="p-6">
         <h1 class="text-2xl font-bold text-gray-800 mb-4">My Tasks</h1>
 
@@ -23,5 +22,4 @@
 
 <script setup>
 import Sidebar from '../../components/Navigation/Sidebar.vue'
-// import Topbar from '@/components/Navigation/Topbar.vue'
 </script>

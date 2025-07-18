@@ -17,6 +17,7 @@ export const useAuthStore = defineStore('auth', {
     async login(credentials) {
       try {
         const { token, user } = await AuthService.login(credentials)
+        console.log('🔐 Logged-in user:', user)
         this.setAuthData(token, user)
       } catch (error) {
         console.error('Login failed:', error)

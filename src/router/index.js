@@ -4,6 +4,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import About from '../views/About.vue'
 import Login from '../views/Auth/Login.vue'
 import Register from '../views/Auth/Register.vue'
+import Settings from '../views/Settings/AdvancedSettings.vue'
 
 // Dashboards
 import AdminDashboard from '../views/Dashboard/AdminDashboard.vue'
@@ -38,6 +39,14 @@ const routes = [
     name: 'EmployeeDashboard',
     component: EmployeeDashboard,
     meta: { requiresAuth: true, role: 'employee' },
+  },
+
+  // Settings
+  {
+    path: '/settings/account',
+    name: 'Settings',
+    component: Settings,
+    meta: { requiresAuth: true },
   },
 
   // Catch-all 404

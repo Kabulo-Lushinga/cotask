@@ -69,6 +69,30 @@
         </transition>
       </div>
 
+      
+      <!-- Advanced Settings Section -->
+      <div class="mt-4 px-6">
+        <button
+          @click="collapse.advanced = !collapse.advanced"
+          class="w-full text-left flex items-center justify-between text-sm text-white/80 hover:text-white"
+        >
+          <span>
+            <span class="material-icons-outlined text-sm mr-2">settings</span>
+            Advanced Settings
+          </span>
+          <span class="material-icons-outlined text-xs">
+            {{ collapse.advanced ? 'expand_less' : 'expand_more' }}
+          </span>
+        </button>
+        <transition name="fade">
+          <ul v-if="collapse.advanced" class="mt-2 ml-5 space-y-1 text-sm text-white/70">
+            <li>
+              <router-link to="/settings/account" class="hover:text-white ml-3">Edit Name</router-link>
+            </li>
+          </ul>
+        </transition>
+      </div>
+      
       <!-- Logout -->
       <div class="absolute bottom-4 px-6">
         <button
@@ -85,7 +109,9 @@
 <script setup>
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useAuthStore } from '../../stores/Auth/AuthStore'
 
+const auth = useAuthStore()
 const router = useRouter()
 const route = useRoute()
 const isOpen = ref(false)
@@ -110,12 +136,11 @@ const handleLogout = () => {
   localStorage.clear()
   router.push('/login')
 }
-
-const role = localStorage.getItem('role') || 'guest'
-const username = localStorage.getItem('username') || 'John Doe'
-const avatar =
-  localStorage.getItem('avatar') ||
-  'https://ui-avatars.com/api/?name=' + encodeURIComponent(username)
+const username = computed(() => auth.user?.name || 'User')
+const role = computed(() => auth.user?.role || 'guest')
+const avatar = computed(() =>
+  'https://ui-avatars.com/api/?name=' + encodeURIComponent(username.value)
+)
 
 const isActive = (path) => route.path === path
 
