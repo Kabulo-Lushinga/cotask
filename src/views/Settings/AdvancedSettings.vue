@@ -4,9 +4,9 @@
 
     <div class="flex-1 flex flex-col">
       <main class="p-6 overflow-auto">
-        <h1 class="text-xl font-bold text-gray-800 mb-4">Account Settings</h1>
+        <h1 class="text-base font-bold text-gray-800 mb-4">Account Settings</h1>
         <div class="max-w-xl bg-white p-6 rounded-lg shadow border">
-          <h2 class="text-lg font-semibold mb-4">Edit Name</h2>
+          <h2 class="text-sm font-semibold mb-4">Edit Name</h2>
 
           <div class="mb-4">
             <label for="name" class="block text-xs-50 text-gray-600 mb-1"></label>
@@ -14,7 +14,7 @@
               v-model="newName"
               type="text"
               id="name"
-              class="w-full border rounded text-xs-50 px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200"
+              class="w-full border rounded text-sm px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200"
             />
           </div>
 
@@ -22,12 +22,12 @@
             <button
               @click="updateName"
               :disabled="loading"
-              class="bg-blue-800 text-white px-2 py-1 text-xs-50 rounded hover:bg-blue-700 disabled:opacity-50"
+              class="bg-blue-800 text-white px-2 py-1 text-sm rounded hover:bg-blue-700 disabled:opacity-50"
             >
               Save Changes
             </button>
-            <p v-if="success" class="text-green-600 text-sm">Name updated!</p>
-            <p v-if="error" class="text-red-600 text-sm">{{ error }}</p>
+            <p v-if="success" class="text-green-600 text-xs">Name updated!</p>
+            <p v-if="error" class="text-red-600 text-xs">{{ error }}</p>
           </div>
         </div>
       </main>
