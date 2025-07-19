@@ -13,11 +13,15 @@
         <!-- Stats -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           <div class="bg-white border shadow p-6 rounded-lg">
-            <p class="text-sm text-gray-500">Total Users</p>
+            <p class="text-sm text-gray-500">Total Employees</p>
             <p class="text-3xl font-bold text-slate-800">{{ userStore.users.length }}</p>
           </div>
           <div class="bg-white border shadow p-6 rounded-lg">
             <p class="text-sm text-gray-500">Tasks Assigned</p>
+            <p class="text-3xl font-bold text-slate-800">{{ taskCount }}</p>
+          </div>
+           <div class="bg-white border shadow p-6 rounded-lg">
+            <p class="text-sm text-gray-500">Active Employees</p>
             <p class="text-3xl font-bold text-slate-800">{{ taskCount }}</p>
           </div>
           <div class="bg-white border shadow p-6 rounded-lg">
@@ -85,7 +89,7 @@
             v-if="!userStore.users.length && !userStore.loading"
             class="text-gray-500 mt-4"
           >
-            No users found.
+            No employees found.
           </div>
         </div>
       </main>

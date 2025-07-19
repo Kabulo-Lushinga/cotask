@@ -33,6 +33,20 @@ export const useUserStore = defineStore('user', {
       }
     },
 
+    async createUser(userData) {
+      try {
+        const res = await api.post('/admin/users', userData)
+
+        // Ensure only the user object is added to your users list, not the entire response
+        this.users.push(res.data.user) 
+
+        return res.data
+      } catch (err) {
+        this.error = err.response?.data?.message || 'Failed to create user'
+        throw err
+      }
+    },
+
     async promoteUser(id) {
       try {
         await api.put(`/admin/users/${id}/promote`)

@@ -5,6 +5,10 @@ export default class UserService {
     return await api.get('/users')
   }
 
+   static async createUser() {
+    return await api.post('/users', userData)
+  }
+
   static async getUser(id) {
     return await api.get(`/users/${id}`)
   }

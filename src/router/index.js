@@ -4,6 +4,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import About from '../views/About.vue'
 import Login from '../views/Auth/Login.vue'
 import Register from '../views/Auth/Register.vue'
+import UserManagement from '../views/UserManagement/UserManagement.vue'
+import CreateUser from '../views/UserManagement/CreateUser.vue'
 import Settings from '../views/Settings/AdvancedSettings.vue'
 
 // Dashboards
@@ -16,7 +18,8 @@ const routes = [
   { path: '/about', name: 'About', component: About },
   { path: '/login', redirect: '/' },
   { path: '/register', name: 'Register', component: Register, meta: { guestOnly: true } },
-
+  { path: '/admin/users', name: 'UserManagement', component: UserManagement, meta: { requiresAuth: true, role: 'admin' },},
+  { path: '/admin/users/create', name: 'CreateUser', component: CreateUser, meta: { requiresAuth: true, role: 'admin' },},
   // Admin
   {
     path: '/admin',

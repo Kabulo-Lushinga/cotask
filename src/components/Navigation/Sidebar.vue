@@ -140,22 +140,35 @@ const handleLogout = () => {
 const isActive = (path) => route.path === path
 
 const navLinks = computed(() => {
-  switch (role) {
+  switch (role.value) {
     case 'admin':
-      return [
+      return  [
         { name: 'Dashboard', path: '/admin', icon: 'dashboard' },
-        { name: 'Employees', path: '/admin/employees', icon: 'people' },
+        { name: 'User Management', path: '/admin/users', icon: 'people' },
+        { name: 'All Users', path: '/admin/supervisors', icon: 'supervisor_account' },
+        { name: 'Reports', path: '/admin/reports', icon: 'folder' },
+        { name: 'Messages', path: '/admin/messages', icon: 'chat' },
+        { name: 'Audit Logs', path: '/admin/audit-logs', icon: 'history' },
+        { name: 'Notifications', path: '/admin/notifications', icon: 'notifications' },
       ]
-    case 'supervisor':
-      return [
+          case 'supervisor':
+            return [
         { name: 'Dashboard', path: '/supervisor', icon: 'dashboard' },
         { name: 'Team Tasks', path: '/supervisor/tasks', icon: 'assignment' },
+        { name: 'Team Members', path: '/supervisor/team', icon: 'groups' },
+        { name: 'Reports', path: '/supervisor/reports', icon: 'bar_chart' },
+        { name: 'Messages', path: '/supervisor/messages', icon: 'chat' },
+        { name: 'Notifications', path: '/supervisor/notifications', icon: 'notifications' },
       ]
-    case 'employee':
-      return [
+
+          case 'employee':
+            return [
         { name: 'Dashboard', path: '/employee', icon: 'dashboard' },
         { name: 'My Tasks', path: '/employee/tasks', icon: 'check_circle' },
+        { name: 'Messages', path: '/employee/messages', icon: 'chat' },
+        { name: 'Notifications', path: '/employee/notifications', icon: 'notifications' },
       ]
+
     default:
       return []
   }
