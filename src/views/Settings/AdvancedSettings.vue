@@ -38,7 +38,7 @@
 <script setup>
 import { ref } from 'vue'
 import Sidebar from '../../components/Navigation/Sidebar.vue'
-import { useAuthStore } from '@/stores/Auth/AuthStore'
+import { useAuthStore } from '../../stores/Auth/AuthStore'
 import api from '@/services/ApiService'
 
 const auth = useAuthStore()

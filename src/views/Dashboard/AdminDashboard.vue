@@ -5,10 +5,10 @@
     <div class="flex-1 flex flex-col">
       <main class="p-6 overflow-auto">
         <!-- Greeting -->
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">
+        <h1 class="text-xl font-bold text-gray-800 mb-2">
           Welcome, {{ auth.user?.name || 'Admin' }}
         </h1>
-        <p class="text-gray-500 mb-6">Admin Dashboard</p>
+        <p class="text-blue-500 font-bold mb-4">Admin Dashboard</p>
 
         <!-- Stats -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
@@ -40,11 +40,11 @@
           <table v-if="userStore.users.length" class="min-w-full border text-sm">
             <thead class="bg-gray-100">
               <tr>
-                <th class="p-3border-b">ID</th>
-                <th class="p-3 border-b">Name</th>
-                <th class="p-3 border-b">Email</th>
-                <th class="p-3 border-b">Role</th>
-                <th class="p-3 border-b">Actions</th>
+                <th class="p-2 text-center border-b">ID</th>
+                <th class="p-2 text-center border-b">Name</th>
+                <th class="p-2 text-center border-b">Email</th>
+                <th class="p-2 text-center border-b">Role</th>
+                <th class="p-2 text-center border-b">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -53,11 +53,11 @@
                 :key="user.id"
                 class="border-b hover:bg-gray-50 text-sm"
               >
-                <td class="p-2">{{ index + 1 }}</td>
-                <td class="p-2">{{ user.name }}</td>
-                <td class="p-2">{{ user.email }}</td>
-                <td class="p-2 capitalize">{{ user.role }}</td>
-                <td class="p-2 space-x-1">
+                <td class="p-2 text-center">{{ index + 1 }}</td>
+                <td class="p-2  text-center">{{ user.name }}</td>
+                <td class="p-2  text-center">{{ user.email }}</td>
+                <td class="p-2  text-center capitalize">{{ user.role }}</td>
+                <td class="p-2  text-center space-x-1">
                   <button
                     v-if="user.role === 'employee'"
                     @click="userStore.promoteUser(user.id)"

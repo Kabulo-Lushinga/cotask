@@ -5,6 +5,9 @@ import About from '../views/About.vue'
 import Login from '../views/Auth/Login.vue'
 import Register from '../views/Auth/Register.vue'
 import UserManagement from '../views/UserManagement/UserManagement.vue'
+import AllTasks from '../views/TaskManagement/AllTasks.vue'
+import SupervisorTasks from '../views/TaskManagement/SupervisorTasks.vue'
+import MyTasks from '../views/TaskManagement/MyTasks.vue'
 import CreateUser from '../views/UserManagement/CreateUser.vue'
 import Settings from '../views/Settings/AdvancedSettings.vue'
 
@@ -14,18 +17,22 @@ import SupervisorDashboard from '../views/Dashboard/SupervisorDashboard.vue'
 import EmployeeDashboard from '../views/Dashboard/EmployeeDashboard.vue'
 
 const routes = [
-  { path: '/', name: 'Login', component: Login, meta: { guestOnly: true } },
+   { path: '/', name: 'Login', component: Login, meta: { guestOnly: true } },
   { path: '/about', name: 'About', component: About },
   { path: '/login', redirect: '/' },
   { path: '/register', name: 'Register', component: Register, meta: { guestOnly: true } },
-  { path: '/admin/users', name: 'UserManagement', component: UserManagement, meta: { requiresAuth: true, role: 'admin' },},
-  { path: '/admin/users/create', name: 'CreateUser', component: CreateUser, meta: { requiresAuth: true, role: 'admin' },},
+  { path: '/admin/users', name: 'UserManagement', component: UserManagement, meta: { requiresAuth: true, allowedRoles: ['admin']} },
+  { path: '/admin/users/create', name: 'CreateUser', component: CreateUser, meta: { requiresAuth: true, allowedRoles: ['admin']} },
+  { path: '/admin/tasks/all', name: 'AllTasks', component: AllTasks, meta: { requiresAuth: true, allowedRoles: ['admin'] }, },
+  { path: '/supervisor/tasks/supervised', name: 'SupervisorTasks', component: SupervisorTasks, meta: { requiresAuth: true, allowedRoles: ['supervisor'] },},
+  { path: '/employee/tasks/my', name: 'MyTasks', component: MyTasks, meta: { requiresAuth: true, allowedRoles: ['employee'] }, },
+
   // Admin
   {
     path: '/admin',
     name: 'AdminDashboard',
     component: AdminDashboard,
-    meta: { requiresAuth: true, role: 'admin' },
+    meta: { requiresAuth: true, allowedRoles: ['admin'] },
   },
 
   // Supervisor
@@ -33,7 +40,7 @@ const routes = [
     path: '/supervisor',
     name: 'SupervisorDashboard',
     component: SupervisorDashboard,
-    meta: { requiresAuth: true, role: 'supervisor' },
+    meta: { requiresAuth: true, allowedRoles: ['supervisor'] },
   },
 
   // Employee
@@ -41,7 +48,7 @@ const routes = [
     path: '/employee',
     name: 'EmployeeDashboard',
     component: EmployeeDashboard,
-    meta: { requiresAuth: true, role: 'employee' },
+    meta: { requiresAuth: true,  allowedRoles: ['employee'] },
   },
 
   // Settings
@@ -49,7 +56,7 @@ const routes = [
     path: '/settings/account',
     name: 'Settings',
     component: Settings,
-    meta: { requiresAuth: true },
+    meta: { requiresAuth: true, allowedRoles: ['admin', 'supervisor', 'employee']  },
   },
 
   // Catch-all 404
@@ -81,15 +88,23 @@ try {
   }
 
   // If route has a specific role but user doesn't match
-  if (to.meta.role && role !== to.meta.role) {
-    // Redirect to correct dashboard
-    if (role === 'admin') return next('/admin')
-    if (role === 'supervisor') return next('/supervisor')
-    if (role === 'employee') return next('/employee')
-    return next('/login')
+ if (to.meta.allowedRoles && !to.meta.allowedRoles.includes(role)) {
+    // Redirect to role-specific dashboard
+    if (role === 'admin') return next('/admin');
+    if (role === 'supervisor') return next('/supervisor');
+    if (role === 'employee') return next('/employee');
+    return next('/login');
   }
 
-//   // If logged in and trying to access login/register
+   // If a single role is defined (meta.role), use stricter check
+  if (to.meta.role && to.meta.role !== role) {
+    if (role === 'admin') return next('/admin');
+    if (role === 'supervisor') return next('/supervisor');
+    if (role === 'employee') return next('/employee');
+    return next('/login');
+  }
+
+  // If logged in and trying to access login/register
   if (to.meta.guestOnly && token) {
     if (role === 'admin') return next('/admin')
     if (role === 'supervisor') return next('/supervisor')

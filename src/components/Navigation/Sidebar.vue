@@ -50,43 +50,42 @@
         </ul>
       </nav>
 
-      <!-- Reports -->
-      <div class="mt-6 px-6">
-        <button
-          @click="collapse.reports = !collapse.reports"
-          class="w-full text-left flex items-center justify-between text-sm text-white/80 hover:text-white">
-          <span><span class="material-icons-outlined text-sm mr-2">folder</span> Reports</span>
-          <span class="material-icons-outlined text-xs">
-            {{ collapse.reports ? 'expand_less' : 'expand_more' }}
-          </span>
-        </button>
-        <transition name="fade">
-          <ul v-if="collapse.reports" class="mt-2 ml-5 space-y-1 text-sm text-white/70">
-            <li><router-link to="/admin/reports/weekly" class="hover:text-white ml-3 text-[11px]">Weekly</router-link></li>
-            <li><router-link to="/admin/reports/monthly" class="hover:text-white ml-3 text-[11px]">Monthly</router-link></li>
-          </ul>
-        </transition>
-      </div>
-      
-      <!-- Advanced Settings Section -->
-      <div class="mt-4 px-6">
-        <button
-          @click="collapse.advanced = !collapse.advanced"
-          class="w-full text-left flex items-center justify-between text-sm text-white/80 hover:text-white">
-          <span><span class="material-icons-outlined text-sm mr-2">settings</span> Advanced Settings
-          </span>
-          <span class="material-icons-outlined text-xs">
-            {{ collapse.advanced ? 'expand_less' : 'expand_more' }}
-          </span>
-        </button>
-        <transition name="fade">
-          <ul v-if="collapse.advanced" class="mt-2 ml-5 space-y-1 text-sm text-white/70">
-            <li>
-              <router-link to="/settings/account" class="hover:text-white ml-3 text-[11px]">Edit Name</router-link>
-            </li>
-          </ul>
-        </transition>
-      </div>
+    <!-- Reports -->
+    <div v-if="role === 'admin' || role === 'supervisor'" class="mt-6 px-6">
+      <button
+        @click="collapse.reports = !collapse.reports"
+        class="w-full text-left flex items-center justify-between text-sm text-white/80 hover:text-white">
+        <span><span class="material-icons-outlined text-sm mr-2">folder</span> Reports</span>
+        <span class="material-icons-outlined text-xs">
+          {{ collapse.reports ? 'expand_less' : 'expand_more' }}
+        </span>
+      </button>
+      <transition name="fade">
+        <ul v-if="collapse.reports" class="mt-2 ml-5 space-y-1 text-sm text-white/70">
+          <li><router-link to="/admin/reports/weekly" class="hover:text-white ml-3 text-[11px]">Weekly</router-link></li>
+          <li><router-link to="/admin/reports/monthly" class="hover:text-white ml-3 text-[11px]">Monthly</router-link></li>
+        </ul>
+      </transition>
+    </div>
+
+    <!-- Advanced Settings Section -->
+    <div v-if="role !== 'guest'" class="mt-4 px-6">
+      <button
+        @click="collapse.advanced = !collapse.advanced"
+        class="w-full text-left flex items-center justify-between text-sm text-white/80 hover:text-white">
+        <span><span class="material-icons-outlined text-sm mr-2">settings</span> Advanced Settings</span>
+        <span class="material-icons-outlined text-xs">
+          {{ collapse.advanced ? 'expand_less' : 'expand_more' }}
+        </span>
+      </button>
+      <transition name="fade">
+        <ul v-if="collapse.advanced" class="mt-2 ml-5 space-y-1 text-sm text-white/70">
+          <li>
+            <router-link to="/settings/account" class="hover:text-white ml-3 text-[11px]">Edit Name</router-link>
+          </li>
+        </ul>
+      </transition>
+    </div>
 
       <!-- Logout -->
       <div class="absolute bottom-4 px-6">
@@ -145,7 +144,7 @@ const navLinks = computed(() => {
       return  [
         { name: 'Dashboard', path: '/admin', icon: 'dashboard' },
         { name: 'User Management', path: '/admin/users', icon: 'people' },
-        { name: 'All Users', path: '/admin/supervisors', icon: 'supervisor_account' },
+        { name: 'Task Management', path: '/admin/tasks/all', icon: 'task' },
         { name: 'Reports', path: '/admin/reports', icon: 'folder' },
         { name: 'Messages', path: '/admin/messages', icon: 'chat' },
         { name: 'Audit Logs', path: '/admin/audit-logs', icon: 'history' },
@@ -154,7 +153,7 @@ const navLinks = computed(() => {
           case 'supervisor':
             return [
         { name: 'Dashboard', path: '/supervisor', icon: 'dashboard' },
-        { name: 'Team Tasks', path: '/supervisor/tasks', icon: 'assignment' },
+        { name: 'Team Tasks', path: '/supervisor/tasks/supervised', icon: 'assignment' },
         { name: 'Team Members', path: '/supervisor/team', icon: 'groups' },
         { name: 'Reports', path: '/supervisor/reports', icon: 'bar_chart' },
         { name: 'Messages', path: '/supervisor/messages', icon: 'chat' },
@@ -164,7 +163,7 @@ const navLinks = computed(() => {
           case 'employee':
             return [
         { name: 'Dashboard', path: '/employee', icon: 'dashboard' },
-        { name: 'My Tasks', path: '/employee/tasks', icon: 'check_circle' },
+        { name: 'My Tasks', path: '/employee/tasks/my', icon: 'check_circle' },
         { name: 'Messages', path: '/employee/messages', icon: 'chat' },
         { name: 'Notifications', path: '/employee/notifications', icon: 'notifications' },
       ]
