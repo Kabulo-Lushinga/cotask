@@ -5,6 +5,7 @@ import api from '@/services/ApiService'
 export const useUserStore = defineStore('user', {
   state: () => ({
     users: [],
+    user: JSON.parse(localStorage.getItem('user')) || {},
     loading: false,
     error: null,
   }),

@@ -1,10 +1,9 @@
 <template>
   <form @submit.prevent="submitTask" class="space-y-6 bg-white p-6 rounded-lg shadow max-w-2xl w-full">
-    <!-- <h2 class="text-xl font-bold text-gray-800">Assign New Task</h2> -->
 
     <!-- Task Title -->
     <div>
-      <label class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+      <label class="block text-sm font-medium text-gray-700 ">Title</label>
       <input
         v-model="form.title"
         type="text"
@@ -16,7 +15,7 @@
 
     <!-- Description -->
     <div>
-      <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+      <label class="block text-sm font-medium text-gray-700 ">Description</label>
       <textarea
         v-model="form.description"
         placeholder="Enter task description"
@@ -26,20 +25,36 @@
       ></textarea>
     </div>
 
-       <!-- Assign To -->
+    <!-- Status (optional) -->
     <div>
-      <label class="block text-sm font-medium text-gray-700 mb-1">Assign To</label>
+      <label class="block text-sm font-medium text-gray-700 ">Status</label>
       <select
-        v-model="form.assigned_to"
+        v-model="form.status"
         required
         class="w-full px-4 py-2 border text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
       >
-        <option disabled value="">-- Select team member --</option>
-        <option v-for="user in teamMembers" :key="user.id" :value="user.id">
-          {{ user.name }}
-        </option>
+        <option disabled value="">-- Select status --</option>
+        <option value="pending">Pending</option>
+        <option value="in_progress">In Progress</option>
+        <!-- <option value="completed">Completed</option> -->
       </select>
     </div>
+
+<!-- Assign To (Dropdown of Employee Names) -->
+<div>
+  <label class="block text-sm font-medium text-gray-700 mb-1">Assign To</label>
+  <select v-model="form.assigned_to" required class="input w-full px-4 py-2 border text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <option disabled value="">-- Select an employee --</option>
+    <option
+      v-for="user in teamMembers"
+      :key="user.id"
+      :value="user.id"
+    >
+      {{ user.name }} ({{ user.email }})
+    </option>
+  </select>
+</div>
+
 
     <!-- Due Date -->
     <div>
@@ -52,57 +67,76 @@
       />
     </div>
 
- 
-
     <!-- Submit Button -->
     <div>
       <button
+        :disabled="loading"
         type="submit"
-        class="w-full sm:w-auto bg-blue-600 text-sm text-white py-2 px-6 rounded-md hover:bg-blue-700 transition"
-      >
-        Assign Task
+        class="w-full sm:w-auto bg-blue-600 text-sm text-white py-2 px-6 rounded-md hover:bg-blue-700 transition">
+        <span v-if="loading">Assigning...</span>
+        <span v-else>Assign Task</span>
       </button>
     </div>
   </form>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useTaskStore } from '../../stores/Tasks/TaskStore'
 import { useUserStore } from '../../stores/Users/UserStore'
 import { useToast } from 'vue-toastification'
 
-const emit = defineEmits(['close']) // 🔁\ Allow parent to listen for "close"
+const emit = defineEmits(['close'])
+const loading = ref(false)
 
 const form = ref({
   title: '',
   description: '',
   due_date: '',
   assigned_to: '',
+  status: 'pending'
 })
 
 const taskStore = useTaskStore()
 const userStore = useUserStore()
-const toast = useToast()
 
 
 const teamMembers = ref([])
 
+const getUserName = (id) => {
+  const user = teamMembers.value.find(u => u.id === id)
+  return user ? user.name : ''
+}
+
 onMounted(async () => {
   await userStore.fetchUsers()
+  console.log('All users:', userStore.users)
+  console.log('Logged in user:', userStore.user)
+
+  // Admin can see everyone, supervisor only sees their team
   teamMembers.value = userStore.users.filter((u) =>
     userStore.user.role === 'admin' || u.supervisor_id === userStore.user.id
   )
+  console.log('Filtered team members:', teamMembers.value)
 })
 
 const submitTask = async () => {
+  loading.value = true
   try {
     await taskStore.createTask(form.value)
     toast.success('Task assigned')
-    form.value = { title: '', description: '', due_date: '', assigned_to: '' }
-    emit('close') // 🔥 close modal on success
+    form.value = {
+      title: '',
+      description: '',
+      due_date: '',
+      assigned_to: '',
+      status: 'pending'
+    }
+    emit('close')
   } catch (err) {
-    toast.error('Failed to assign task')
+    toast.error(taskStore.error || 'Failed to assign task')
+  } finally {
+    loading.value = false
   }
 }
 </script>

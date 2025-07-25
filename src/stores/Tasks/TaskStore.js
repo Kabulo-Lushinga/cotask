@@ -40,14 +40,18 @@ export const useTaskStore = defineStore('task', {
       }
     },
 
-    async createTask(data) {
-      try {
-        const res = await TaskService.createTask(data)
-        this.tasks.push(res.data)
-      } catch (err) {
-        this.error = err.response?.data?.message || 'Failed to create task'
-      }
-    },
+    // stores/Tasks/TaskStore.js
+async createTask(data) {
+  try {
+    const res = await TaskService.createTask(data)
+    this.tasks.push(res.data)
+    return res.data
+  } catch (err) {
+    this.error = err.response?.data?.message || 'Failed to create task'
+    throw err // 👈 IMPORTANT: rethrow so the form's catch block gets it
+  }
+},
+
 
     async updateTask(id, data) {
       try {
