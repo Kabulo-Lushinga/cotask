@@ -3,41 +3,57 @@
     <!-- Sidebar on the left -->
     <Sidebar />
 
-    <!-- Main Content -->
-    <main class="flex-1 p-8 bg-gray-50">
-      <div class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow">
-        <h2 class="text-2xl font-bold mb-6 text-slate-800">Create New User</h2>
+     <!-- Modal Overlay -->
+  <div
+    v-if="showModal"
+    class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+  >
+    <!-- Modal Content -->
+    <div class="bg-white p-6 rounded-xl shadow-xl w-full max-w-xl">
+      <h2 class="text-2xl font-bold mb-6 text-slate-800">Create New User</h2>
 
-        <form @submit.prevent="handleSubmit" class="space-y-4">
-          <div>
-            <label class="block font-semibold text-gray-700">Full Name</label>
-            <input v-model="form.name" type="text" class="input" required />
-          </div>
+      <form @submit.prevent="handleSubmit" class="space-y-4">
+        <div>
+          <label class="block font-semibold text-gray-700">Full Name</label>
+          <input v-model="form.name" type="text" class="input" required />
+        </div>
 
-          <div>
-            <label class="block font-semibold text-gray-700">Email</label>
-            <input v-model="form.email" type="email" class="input" required />
-          </div>
+        <div>
+          <label class="block font-semibold text-gray-700">Email</label>
+          <input v-model="form.email" type="email" class="input" required />
+        </div>
 
-          <div>
-            <label class="block font-semibold text-gray-700">Role</label>
-            <select v-model="form.role" class="input" required>
-              <option disabled value="">Select a role</option>
-              <option value="employee">Employee</option>
-              <option value="supervisor">Supervisor</option>
-            </select>
-          </div>
+        <div>
+          <label class="block font-semibold text-gray-700">Role</label>
+          <select v-model="form.role" class="input" required>
+            <option disabled value="">Select a role</option>
+            <option value="employee">Employee</option>
+            <option value="supervisor">Supervisor</option>
+          </select>
+        </div>
 
-          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded shadow">
+        <div class="flex justify-end space-x-4 pt-4">
+          <button
+            type="button"
+            class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded"
+            @click="closeModal"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded shadow"
+          >
             Create User
           </button>
-        </form>
-
-        <div v-if="userStore.error" class="text-red-500 mt-4">
-          {{ userStore.error }}
         </div>
+      </form>
+
+      <div v-if="userStore.error" class="text-red-500 mt-4">
+        {{ userStore.error }}
       </div>
-    </main>
+    </div>
+  </div>
   </div>
 </template>
 
@@ -53,7 +69,7 @@ const userStore = useUserStore()
 const router = useRouter()
 const toast = useToast()
 
-// ✅ Define the form as a reactive object
+// Define the form as a reactive object
 const form = reactive({
   name: '',
   email: '',
@@ -63,10 +79,10 @@ const form = reactive({
 const handleSubmit = async () => {
   try {
     await userStore.createUser(form)
-    toast.success('✅ User created successfully!')
+    toast.success('User created successfully!')
     router.push('/admin/dashboard')
   } catch (error) {
-    toast.error(userStore.error || '❌ Failed to create user. Please try again.')
+    toast.error(userStore.error || 'Failed to create user. Please try again.')
   }
 }
 </script>

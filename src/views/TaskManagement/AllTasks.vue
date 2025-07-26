@@ -18,30 +18,31 @@
        <!-- Button to open modal -->
         <button
         @click="showForm = true"
-        class="bg-blue-600 text-sm text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+        class="bg-blue-700 font-bold text-sm text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
         Assign New Task
         </button>
         
         <!-- Modal with TaskForm -->
         <div
         v-if="showForm"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
-        >
-        <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
-            <!-- Close Button -->
-            <button
-            @click="showForm = false"
-            class="absolute top-2 right-2 text-gray-600 hover:text-gray-800 text-xl"
-            >
-            &times;
-            </button>
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
 
-            <h3 class="text-lg font-semibold mb-4">Assign New Task</h3>
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-1 relative">
 
-            <!-- Reusable TaskForm -->
-            <TaskForm @close="showForm = false" />
+        <!-- Close Button -->
+        <button
+        @click="showForm = false"
+        class="absolute top-2 right-2 text-gray-600 hover:text-gray-800 text-xl">
+        &times;
+        </button>
+        
+        <div class="justify-center text-center">
+        <h3 class="text-lg mt-[6px] font-semibold">Assign New Task</h3>
         </div>
 
+        <!-- Reusable TaskForm -->
+            <TaskForm @close="showForm = false" />
+        </div>
         </div>
       </div>
 
@@ -71,8 +72,8 @@
               <td class="px-4 py-2">
                 <span
                   :class="[
-                    'px-2 py-1 rounded text-xs font-semibold',
-                    task.completed ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                    'px-2 py-1 rounded text-xs',
+                    task.completed ? 'bg-green-100 text-green-700' : 'bg-yellow-700 text-yellow-100'
                   ]"
                 >
                   {{ task.completed ? 'Completed' : 'Pending' }}
@@ -81,7 +82,7 @@
               <td class="px-4 py-2">
                 <button
                   @click="deleteTask(task.id)"
-                  class="text-red-600 hover:underline text-sm"
+                  class="text-red-700 hover:underline text-xs"
                 >
                   Delete
                 </button>

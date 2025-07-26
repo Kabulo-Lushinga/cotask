@@ -20,7 +20,7 @@
             </div>
             <RouterLink to="/admin/users/create" class="w-full">
               <button
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition"
+                class="w-full bg-blue-700 font-bold text-sm hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition"
               >
                 Add User
               </button>

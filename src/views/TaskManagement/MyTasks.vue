@@ -17,7 +17,7 @@
         </li>
       </ul>
 
-      <p v-else class="text-gray-500">You have no assigned tasks.</p>
+      <p v-else class="text-gray-500">You have no assigned tasks today.</p>
     </div>
   </div>
 </template>
@@ -32,7 +32,7 @@ import { useAuthStore } from '@/stores/Auth/AuthStore'
 const taskStore = useTaskStore()
 const authStore = useAuthStore()
 
-// 🔥 Filter based on logged-in user role
+// Filter based on logged-in user role
 const filteredTasks = computed(() => {
   const tasks = taskStore.tasks
   const user = authStore.user
@@ -59,7 +59,7 @@ onMounted(async () => {
 })
 
 watch(filteredTasks, (newVal) => {
-  console.log('👀 Filtered tasks updated:', newVal)
+  console.log('Filtered tasks updated:', newVal)
 })
 
 const formatDate = (date) => new Date(date).toLocaleDateString()

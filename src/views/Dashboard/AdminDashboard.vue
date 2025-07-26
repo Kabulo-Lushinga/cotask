@@ -18,7 +18,7 @@
           </div>
           <div class="bg-white border shadow p-6 rounded-lg">
             <p class="text-sm text-gray-500">Tasks Assigned</p>
-            <p class="text-3xl font-bold text-slate-800">{{ taskCount }}</p>
+            <p class="text-3xl font-bold text-slate-800">{{ taskStore.tasks.length }}</p>
           </div>
            <div class="bg-white border shadow p-6 rounded-lg">
             <p class="text-sm text-gray-500">Active Employees</p>
@@ -87,8 +87,7 @@
 
           <div
             v-if="!userStore.users.length && !userStore.loading"
-            class="text-gray-500 mt-4"
-          >
+            class="text-gray-500 mt-4">
             No employees found.
           </div>
         </div>
@@ -102,9 +101,11 @@ import { ref, onMounted } from 'vue'
 import Sidebar from '../../components/Navigation/Sidebar.vue'
 import { useAuthStore } from '../../stores/Auth/AuthStore'
 import { useUserStore } from '../../stores/Users/UserStore'
+import { useTaskStore } from '../../stores/Tasks/TaskStore'
 
 const auth = useAuthStore()
 const userStore = useUserStore()
+const taskStore = useTaskStore()
 
 const taskCount = ref(0)
 const reportCount = ref(0)
