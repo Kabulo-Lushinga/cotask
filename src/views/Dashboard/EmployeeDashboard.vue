@@ -19,8 +19,7 @@
         <h2 class="font-semibold">Recent Tasks</h2>
         <RouterLink
           to="/employee/tasks/my"
-          class="text-sm text-blue-600 hover:underline"
-        >
+          class="text-sm text-blue-600 hover:underline">
           View All ({{ taskCount > 5 ? '5+' : taskCount }})
         </RouterLink>
       </div>
@@ -29,8 +28,7 @@
         <div
           v-for="task in recentTasks"
           :key="task.id"
-          class="bg-white border p-4 rounded shadow"
-        >
+          class="bg-white border p-4 rounded shadow">
           <h3 class="text-base font-bold text-gray-800">{{ task.title }}</h3>
           <p class="text-sm text-gray-600">Status: {{ task.status }}</p>
         </div>

@@ -8,7 +8,9 @@ import UserManagement from '../views/UserManagement/UserManagement.vue'
 import AllTasks from '../views/TaskManagement/AllTasks.vue'
 import SupervisorTasks from '../views/TaskManagement/SupervisorTasks.vue'
 import MyTasks from '../views/TaskManagement/MyTasks.vue'
+import Notifications from '../components/Notifications/Notifications.vue'
 import CreateUser from '../views/UserManagement/CreateUser.vue'
+
 import Settings from '../views/Settings/AdvancedSettings.vue'
 
 // Dashboards
@@ -26,6 +28,11 @@ const routes = [
   { path: '/admin/tasks/all', name: 'AllTasks', component: AllTasks, meta: { requiresAuth: true, allowedRoles: ['admin'] }, },
   { path: '/supervisor/tasks/supervised', name: 'SupervisorTasks', component: SupervisorTasks, meta: { requiresAuth: true, allowedRoles: ['supervisor'] },},
   { path: '/employee/tasks/my', name: 'MyTasks', component: MyTasks, meta: { requiresAuth: true, allowedRoles: ['employee'] }, },
+ // Notifications - Unified route name
+  { path: '/admin/notifications', name: 'Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['admin'] }, },
+  { path: '/supervisor/notifications', name: 'Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['supervisor'] }, },
+  { path: '/employee/notifications', name: 'Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['employee'] }, },
+
 
   // Admin
   {

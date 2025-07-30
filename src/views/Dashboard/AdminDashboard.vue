@@ -102,6 +102,10 @@ import Sidebar from '../../components/Navigation/Sidebar.vue'
 import { useAuthStore } from '../../stores/Auth/AuthStore'
 import { useUserStore } from '../../stores/Users/UserStore'
 import { useTaskStore } from '../../stores/Tasks/TaskStore'
+import { useNotificationStore } from '../../stores/Notifications/NotificationsStore'
+import Notifications from '../../components/Notifications/Notifications.vue'  
+
+
 
 const auth = useAuthStore()
 const userStore = useUserStore()

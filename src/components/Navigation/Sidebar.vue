@@ -35,17 +35,20 @@
       <nav class="mt-4">
         <ul class="space-y-1">
           <li v-for="item in navLinks" :key="item.name">
-            <router-link
-              :to="item.path"
-              class="flex items-center px-6 py-2 text-sm rounded transition"
-              :class="isActive(item.path)
-                ? 'bg-slate-700 font-semibold'
-                : 'hover:bg-slate-800 text-white/90'"
-              @click="handleCloseOnMobile"
-            >
-              <span class="material-icons-outlined text-base mr-3">{{ item.icon }}</span>
-              {{ item.name }}
-            </router-link>
+          <router-link
+          :to="item.path"
+          class="relative flex items-center px-6 py-2 text-sm rounded transition hover:bg-slate-800"
+          :class="isActive(item.path) ? 'bg-slate-700 font-semibold text-white' : 'text-white/90'"
+          @click="handleCloseOnMobile"
+        >
+        
+
+          <!-- Icon and Label -->
+          <span class="material-icons-outlined text-base mr-3">{{ item.icon }}</span>
+          <span>{{ item.name }}</span>
+        </router-link>
+
+
           </li>
         </ul>
       </nav>
@@ -104,6 +107,7 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/Auth/AuthStore'
+import { useNotificationStore } from '../../stores/Notifications/NotificationsStore'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -130,11 +134,16 @@ const handleCloseOnMobile = () => {
   if (!isDesktop.value) isOpen.value = false
 }
 
+const notificationStore = useNotificationStore()
+
+onMounted(() => {
+  notificationStore.fetchUnreadCount()
+})
+
 const handleLogout = () => {
   localStorage.clear()
   router.push('/login')
 }
-
 
 const isActive = (path) => route.path === path
 
