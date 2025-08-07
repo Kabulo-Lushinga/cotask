@@ -24,7 +24,7 @@
           v-model="name"
           type="text"
           placeholder="Full Name"
-          class="w-full mb-4 p-2 border border-gray-500 rounded"
+          class="w-full text-sm mb-4 p-2 border border-gray-500 rounded"
           required
         />
 
@@ -33,21 +33,21 @@
           v-model="email"
           type="email"
           placeholder="Email"
-          class="w-full mb-4 p-2 border border-gray-500 rounded"
+          class="w-full text-sm mb-4 p-2 border border-gray-500 rounded"
           required
         />
         <input
           v-model="password"
           type="password"
           placeholder="Password"
-          class="w-full mb-4 p-2 border border-gray-500 rounded"
+          class="w-full text-sm mb-4 p-2 border border-gray-500 rounded"
           required
         />
         <input
           v-model="confirmPassword"
           type="password"
           placeholder="Confirm Password"
-          class="w-full mb-4 p-2 border border-gray-500 rounded"
+          class="w-full text-sm mb-4 p-2 border border-gray-500 rounded"
           required
         />
 

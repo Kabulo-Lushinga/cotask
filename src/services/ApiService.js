@@ -2,13 +2,13 @@
 import axios from 'axios';
 
 const apiClient = axios.create({
-  baseURL: 'http://localhost:3000/api', // ✅ remove 'https' unless you're using SSL
+  baseURL: 'http://localhost:3000/api', // remove 'https' unless you're using SSL
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// ✅ Automatically attach token to every request
+// Automatically attach token to every request
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
@@ -17,7 +17,7 @@ apiClient.interceptors.request.use((config) => {
   return config;
 }, (error) => Promise.reject(error));
 
-// ✅ Handle common errors (optional but helpful)
+// Handle common errors (optional but helpful)
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {

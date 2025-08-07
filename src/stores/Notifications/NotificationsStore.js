@@ -11,6 +11,22 @@ export const useNotificationStore = defineStore('notification', {
   }),
 
   actions: {
+        // INIT SOCKET LISTENERS SAFELY INSIDE AN ACTION
+    initSocketListeners() {
+      socket.on('new-notification', (payload) => {
+        this.notifications.unshift({ ...payload, read: false });
+        this.unreadCount += 1;
+      });
+
+      socket.on('notification-read', (id) => {
+        const notification = this.notifications.find(n => n.id === id);
+        if (notification && !notification.read) {
+          notification.read = true;
+          this.unreadCount = Math.max(this.unreadCount - 1, 0);
+        }
+      });
+    },
+
     async fetchNotifications() {
       try {
         this.loading = true;
@@ -24,10 +40,20 @@ export const useNotificationStore = defineStore('notification', {
       }
     },
 
+    async fetchNotificationById(id) {
+      try {
+        const res = await NotificationService.getNotification(id);
+        return res.data;
+      } catch (err) {
+        this.error = err.response?.data?.message || 'Failed to fetch notification details.';
+        return null;
+      }
+    },
+
     async fetchUnreadCount() {
       try {
         const res = await NotificationService.getUnreadCount();
-        this.unreadCount = res.data.count;
+        this.unreadCount = res.data.unreadCount;
       } catch (err) {
         this.error = err.response?.data?.message || 'Failed to fetch unread count.';
       }
@@ -70,7 +96,7 @@ export const useNotificationStore = defineStore('notification', {
     },
 
     async clearAll() {
-      try {
+      try { 
         await NotificationService.clearAllNotifications();
         this.notifications = [];
         this.unreadCount = 0;
@@ -82,17 +108,17 @@ export const useNotificationStore = defineStore('notification', {
 });
 
 // Real-time updates 
-socket.on('new-notification', (payload) => {
-  const store = useNotificationStore(); 
-  store.notifications.unshift({ ...payload, read: false });
-  store.unreadCount += 1;
-});
+// socket.on('new-notification', (payload) => {
+//   const store = useNotificationStore(); 
+//   store.notifications.unshift({ ...payload, read: false });
+//   store.unreadCount += 1;
+// });
 
-socket.on('notification-read', (id) => {
-  const store = useNotificationStore();
-  const notification = store.notifications.find(n => n.id === id);
-  if (notification && !notification.read) {
-    notification.read = true;
-    store.unreadCount = Math.max(store.unreadCount - 1, 0);
-  }
-});
+// socket.on('notification-read', (id) => {
+//   const store = useNotificationStore();
+//   const notification = store.notifications.find(n => n.id === id);
+//   if (notification && !notification.read) {
+//     notification.read = true;
+//     store.unreadCount = Math.max(store.unreadCount - 1, 0);
+//   }
+// });

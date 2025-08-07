@@ -7,32 +7,62 @@
     <div class="flex-1 overflow-y-auto p-6">
       <h2 class="text-xl font-bold text-gray-800 mb-4">My Tasks</h2>
 
-      <!-- Show filtered tasks -->
-      <ul v-if="filteredTasks.length" class="space-y-4">
-        <li v-for="task in filteredTasks" :key="task.id" class="p-4 border rounded-md bg-white shadow-sm">
-          <h3 class="font-bold  text-gray-900 text-base">{{ task.title }}</h3>
-          <p class="text-sm text-gray-700">{{ task.description }}</p>
-          <p class="text-sm text-gray-600">Status: {{ task.status }}</p>
-          <p class="text-xs text-gray-500">Due: {{ formatDate(task.due_date) }}</p>
-        </li>
-      </ul>
+      <!-- Task List -->
+   <ul v-if="filteredTasks.length" class="space-y-4">
+  <router-link
+      v-for="task in filteredTasks"
+      :key="task.id"
+      :to="`/${authStore.user.role}/tasks/${task.id}`"
+      class="block p-4 border rounded-md bg-white shadow-sm hover:bg-slate-200">
 
-      <p v-else class="text-gray-500">You have no assigned tasks today.</p>
+      <h3 class="font-bold text-blue-900 text-[13.5px]">{{ task.title }}</h3>
+      <p class="text-sm font-semibold text-gray-900">{{ task.description }}</p>
+      <p class="text-sm text-gray-800">Status: {{ task.status }}</p>
+      <p class="text-xs text-gray-600">Due: {{ formatDate(task.due_date) }}</p>
+    </router-link>
+  </ul>
+
+      <p v-else class="text-gray-500">You have no assigned tasks.</p>
+
+      <!-- Pagination Controls -->
+      <div v-if="taskStore.totalPages > 1" class="flex justify-center mt-6 space-x-2">
+        <button
+          @click="changePage(currentPage - 1)"
+          :disabled="currentPage === 1"
+          class="text-xs px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50">
+          Previous
+        </button>
+
+        <span class="text-xs pt-1">Page {{ currentPage }} of {{ taskStore.totalPages }}</span>
+
+        <button
+          @click="changePage(currentPage + 1)"
+          :disabled="currentPage === taskStore.totalPages"
+          class="text-xs px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50">
+          Next
+        </button>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { onMounted, computed, watch } from 'vue'
-import { toRaw } from 'vue'
+import { onMounted, computed, ref, watch } from 'vue'
 import Sidebar from '../../components/Navigation/Sidebar.vue'
-import { useTaskStore } from '@/stores/Tasks/TaskStore'
-import { useAuthStore } from '@/stores/Auth/AuthStore'
+import { useTaskStore } from '../../stores/Tasks/TaskStore'
+import { useAuthStore } from '../../stores/Auth/AuthStore'
 
 const taskStore = useTaskStore()
 const authStore = useAuthStore()
 
-// Filter based on logged-in user role
+const currentPage = ref(1)
+const pageSize = 10
+
+const fetch = async () => {
+  await taskStore.fetchTasks(currentPage.value, pageSize)
+}
+
+// Filter tasks for logged-in user
 const filteredTasks = computed(() => {
   const tasks = taskStore.tasks
   const user = authStore.user
@@ -51,16 +81,15 @@ const filteredTasks = computed(() => {
   }
 })
 
-onMounted(async () => {
-  await taskStore.fetchTasks()
-  console.log('✅ Raw tasks:', toRaw(taskStore.tasks))
-  console.log('✅ Current user:', authStore.user)
-  console.log('✅ Filtered tasks after fetch:', filteredTasks.value)
-})
+onMounted(fetch)
 
-watch(filteredTasks, (newVal) => {
-  console.log('Filtered tasks updated:', newVal)
-})
+watch(currentPage, fetch)
+
+const changePage = (page) => {
+  if (page >= 1 && page <= taskStore.totalPages) {
+    currentPage.value = page
+  }
+}
 
 const formatDate = (date) => new Date(date).toLocaleDateString()
 </script>

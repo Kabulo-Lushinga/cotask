@@ -9,7 +9,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           <div class="bg-white border p-6 rounded shadow">
             <h2 class="text-sm text-gray-400"> My Tasks</h2>
-            <p class="text-3xl font-bold text-slate-800">{{ taskCount }}</p>
+            <p class="text-3xl font-bold text-slate-800">{{ taskStore.total }}</p>
           </div>
         </div>
 
@@ -29,7 +29,7 @@
           v-for="task in recentTasks"
           :key="task.id"
           class="bg-white border p-4 rounded shadow">
-          <h3 class="text-base font-bold text-gray-800">{{ task.title }}</h3>
+          <h3 class="text-[13.7px] font-bold text-gray-800">{{ task.title }}</h3>
           <p class="text-sm text-gray-600">Status: {{ task.status }}</p>
         </div>
       </div>

@@ -74,16 +74,14 @@
                   :class="[
                     'px-2 py-1 rounded text-xs',
                     task.completed ? 'bg-green-100 text-green-700' : 'bg-yellow-700 text-yellow-100'
-                  ]"
-                >
+                  ]">
                   {{ task.completed ? 'Completed' : 'Pending' }}
                 </span>
               </td>
               <td class="px-4 py-2">
                 <button
                   @click="deleteTask(task.id)"
-                  class="text-red-700 hover:underline text-xs"
-                >
+                  class="text-red-700 hover:underline text-xs">
                   Delete
                 </button>
               </td>
@@ -102,16 +100,14 @@
         <button
           @click="prevPage"
           :disabled="currentPage === 1"
-          class="text-xs px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50"
-        >
+          class="text-xs px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50">
           Prev
         </button>
         <span class="text-xs pt-1">Page {{ currentPage }} of {{ totalPages }}</span>
         <button
           @click="nextPage"
           :disabled="currentPage === totalPages"
-          class="text-xs px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50"
-        >
+          class="text-xs px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50">
           Next
         </button>
       </div>
@@ -136,7 +132,7 @@ const currentPage = ref(1)
 
 const fetchTasks = async () => {
   try {
-    await taskStore.fetchTasks({ page: currentPage.value, search: searchQuery.value })
+  await taskStore.fetchTasks(currentPage.value, 10, searchQuery.value)
   } 
   catch (err) {
     // toast.error('Failed to load tasks')

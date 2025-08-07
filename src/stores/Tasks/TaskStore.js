@@ -3,12 +3,16 @@ import TaskService from '@/services/TaskService'
 import { useUserStore } from '@/stores/Users/UserStore'
 
 export const useTaskStore = defineStore('task', {
-  state: () => ({
-    tasks: [],
-    taskToEdit: null,
-    loading: false,
-    error: null,
-  }),
+ state: () => ({
+  tasks: [],
+  taskToEdit: null,
+  loading: false,
+  error: null,
+  total: 0,
+  currentPage: 1,
+  totalPages: 1,
+  pageSize: 10
+}),
 
   getters: {
     // Keep deletedTasks getter simple and safe
@@ -27,18 +31,21 @@ export const useTaskStore = defineStore('task', {
       this.taskToEdit = null
     },
 
-    async fetchTasks() {
-      this.loading = true
-      this.error = null
-      try {
-        const res = await TaskService.fetchTasks()
-        this.tasks = res.data.tasks || []
-      } catch (err) {
-        this.error = err.response?.data?.message || 'Failed to load tasks'
-      } finally {
-        this.loading = false
-      }
-    },
+  async fetchTasks(page = 1, limit = 10, search = '') {
+  this.loading = true;
+  try {
+    const res = await TaskService.fetchTasks(page, limit, search);
+    this.tasks = res.data.tasks;
+    this.total = res.data.total;
+    this.currentPage = res.data.currentPage;
+    this.totalPages = res.data.totalPages;
+    this.pageSize = res.data.pageSize;
+  } catch (err) {
+    this.error = err.response?.data?.message || 'Failed to fetch tasks';
+  } finally {
+    this.loading = false;
+  }
+},
 
     // stores/Tasks/TaskStore.js
 async createTask(data) {
@@ -84,7 +91,30 @@ async createTask(data) {
       }
     },
 
-    // ⚠️ IMPORTANT: Filtering logic moved to an action (not getter)
+    async fetchTaskById(id) {
+      this.loading = true;
+      try {
+        const res = await TaskService.getTask(id)  // ✅ matches your TaskService method
+        return res.data
+      } catch (err) {
+        this.error = err.response?.data?.message || 'Failed to fetch task'
+        return null
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    async updateTaskStatus(taskId, status) {
+  try {
+    const res = await TaskService.updateTaskStatus(taskId, status);
+    const i = this.tasks.findIndex(t => t.id === taskId);
+    if (i !== -1) this.tasks[i] = res.data;
+  } catch (err) {
+    this.error = err.response?.data?.message || 'Failed to update task status';
+  }
+},
+
+    // IMPORTANT: Filtering logic moved to an action (not getter)
     getFilteredTasks() {
       const userStore = useUserStore()
       const user = userStore.user

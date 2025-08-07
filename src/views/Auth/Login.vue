@@ -13,16 +13,14 @@
           v-model="email"
           type="email"
           placeholder="Email"
-          class="w-full mb-4 p-2 border border-gray-500 rounded"
-          required
-        />
+          class="w-full text-sm mb-4 p-2 border border-gray-500 rounded"
+          required/>
         <input
           v-model="password"
           type="password"
           placeholder="Password"
-          class="w-full mb-4 p-2 border border-gray-500 rounded"
-          required
-        />
+          class="w-full text-sm mb-4 p-2 border border-gray-500 rounded"
+          required/>
         <button
           type="submit"
           class="w-full bg-slate-800 text-white p-2 rounded hover:bg-slate-900 transition mb-4"
@@ -35,14 +33,14 @@
           <router-link to="/register" class="text-slate-800 font-medium hover">Register</router-link>
         </div>
 
-        <div class="relative my-4">
-  <div class="absolute inset-0 flex items-center">
-    <div class="w-full border-t border-gray-400"></div>
-  </div>
-  <div class="relative flex justify-center text-sm">
-    <span class="bg-white px-2 text-gray-600">Or continue with</span>
-  </div>
-</div>
+      <div class="relative my-4">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-gray-400"></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span class="bg-white px-2 text-gray-600">Or continue with</span>
+        </div>
+      </div>
 
       <button
         type="button"
@@ -57,7 +55,6 @@
     </div>
   </div>
 </template>
-
 
 
 <script setup>

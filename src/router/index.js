@@ -8,7 +8,8 @@ import UserManagement from '../views/UserManagement/UserManagement.vue'
 import AllTasks from '../views/TaskManagement/AllTasks.vue'
 import SupervisorTasks from '../views/TaskManagement/SupervisorTasks.vue'
 import MyTasks from '../views/TaskManagement/MyTasks.vue'
-import Notifications from '../components/Notifications/Notifications.vue'
+import Notifications from '../views/Notifications/Notifications.vue'
+import NotificationDetail from '../views/Notifications/NotificationDetail.vue'
 import CreateUser from '../views/UserManagement/CreateUser.vue'
 
 import Settings from '../views/Settings/AdvancedSettings.vue'
@@ -19,7 +20,7 @@ import SupervisorDashboard from '../views/Dashboard/SupervisorDashboard.vue'
 import EmployeeDashboard from '../views/Dashboard/EmployeeDashboard.vue'
 
 const routes = [
-   { path: '/', name: 'Login', component: Login, meta: { guestOnly: true } },
+  { path: '/', name: 'Login', component: Login, meta: { guestOnly: true } },
   { path: '/about', name: 'About', component: About },
   { path: '/login', redirect: '/' },
   { path: '/register', name: 'Register', component: Register, meta: { guestOnly: true } },
@@ -28,11 +29,29 @@ const routes = [
   { path: '/admin/tasks/all', name: 'AllTasks', component: AllTasks, meta: { requiresAuth: true, allowedRoles: ['admin'] }, },
   { path: '/supervisor/tasks/supervised', name: 'SupervisorTasks', component: SupervisorTasks, meta: { requiresAuth: true, allowedRoles: ['supervisor'] },},
   { path: '/employee/tasks/my', name: 'MyTasks', component: MyTasks, meta: { requiresAuth: true, allowedRoles: ['employee'] }, },
- // Notifications - Unified route name
-  { path: '/admin/notifications', name: 'Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['admin'] }, },
-  { path: '/supervisor/notifications', name: 'Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['supervisor'] }, },
-  { path: '/employee/notifications', name: 'Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['employee'] }, },
 
+  // Notifications - Unified route name
+  { path: '/admin/notifications', name: 'Admin Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['admin'] }, },
+  { path: '/supervisor/notifications', name: 'Supervisor Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['supervisor'] }, },
+  { path: '/employee/notifications', name: 'Notifications', component: Notifications, meta: { requiresAuth: true, allowedRoles: ['employee'] }, },
+  {
+    path: '/admin/notifications/:id',
+    name: 'AdminNotificationDetail',
+    component: NotificationDetail,
+    meta: { requiresAuth: true, allowedRoles: ['admin'] }
+  },
+  {
+    path: '/supervisor/notifications/:id',
+    name: 'SupervisorNotificationDetail',
+    component: NotificationDetail,
+    meta: { requiresAuth: true, allowedRoles: ['supervisor'] }
+  },
+  {
+    path: '/employee/notifications/:id',
+    name: 'EmployeeNotificationDetail',
+    component: NotificationDetail,
+    meta: { requiresAuth: true, allowedRoles: ['employee'] }
+  },
 
   // Admin
   {

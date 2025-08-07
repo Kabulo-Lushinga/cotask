@@ -6,9 +6,9 @@ export default class AuthService {
       const response = await api.post('/auth/login', data)
       return response.data
     } catch (err) {
-      // Log for debugging
+     
       console.error('AuthService login error:', err.response || err)
-      // Rethrow clean error
+  
       throw err.response?.data || { message: 'Login failed' }
     }
   }

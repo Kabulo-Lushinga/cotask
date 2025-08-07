@@ -1,8 +1,10 @@
 import api from './ApiService';
 
 export default class TaskService {
-  static async fetchTasks() {
-    return await api.get('/tasks');
+  static async fetchTasks(page = 1, limit = 10, search = '') {
+    return await api.get('/tasks', {
+      params: { page, limit, search }
+    });
   }
 
   static async getTask(id) {

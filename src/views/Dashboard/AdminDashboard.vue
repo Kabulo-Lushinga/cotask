@@ -18,7 +18,7 @@
           </div>
           <div class="bg-white border shadow p-6 rounded-lg">
             <p class="text-sm text-gray-500">Tasks Assigned</p>
-            <p class="text-3xl font-bold text-slate-800">{{ taskStore.tasks.length }}</p>
+            <p class="text-3xl font-bold text-slate-800">{{ taskStore.total }}</p>
           </div>
            <div class="bg-white border shadow p-6 rounded-lg">
             <p class="text-sm text-gray-500">Active Employees</p>
@@ -103,7 +103,7 @@ import { useAuthStore } from '../../stores/Auth/AuthStore'
 import { useUserStore } from '../../stores/Users/UserStore'
 import { useTaskStore } from '../../stores/Tasks/TaskStore'
 import { useNotificationStore } from '../../stores/Notifications/NotificationsStore'
-import Notifications from '../../components/Notifications/Notifications.vue'  
+import Notifications from '../../components/Notifications/NotificationCard.vue'  
 
 
 

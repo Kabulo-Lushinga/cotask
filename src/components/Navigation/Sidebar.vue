@@ -36,17 +36,28 @@
         <ul class="space-y-1">
           <li v-for="item in navLinks" :key="item.name">
           <router-link
-          :to="item.path"
-          class="relative flex items-center px-6 py-2 text-sm rounded transition hover:bg-slate-800"
-          :class="isActive(item.path) ? 'bg-slate-700 font-semibold text-white' : 'text-white/90'"
-          @click="handleCloseOnMobile"
-        >
-        
+  :to="item.path"
+  class="relative flex items-center px-6 py-2 text-sm rounded transition hover:bg-slate-800"
+  :class="isActive(item.path) ? 'bg-slate-700 font-semibold text-white' : 'text-white/90'"
+  @click="handleCloseOnMobile"
+>
+  <!-- Icon with optional badge -->
+  <span class="relative mr-3 flex items-center">
+    <span class="material-icons-outlined text-base">
+      {{ item.icon }}
+    </span>
+    <span
+      v-if="item.name === 'Notifications' && notificationStore.unreadCount > 0"
+      class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full z-20"
+    >
+      {{ notificationStore.unreadCount > 99 ? '99+' : notificationStore.unreadCount }}
+    </span>
+  </span>
 
-          <!-- Icon and Label -->
-          <span class="material-icons-outlined text-base mr-3">{{ item.icon }}</span>
-          <span>{{ item.name }}</span>
-        </router-link>
+  <!-- ✅ This was missing -->
+  <span>{{ item.name }}</span>
+</router-link>
+
 
 
           </li>
@@ -138,6 +149,7 @@ const notificationStore = useNotificationStore()
 
 onMounted(() => {
   notificationStore.fetchUnreadCount()
+  notificationStore.initSocketListeners()
 })
 
 const handleLogout = () => {
@@ -157,7 +169,7 @@ const navLinks = computed(() => {
         { name: 'Reports', path: '/admin/reports', icon: 'folder' },
         { name: 'Messages', path: '/admin/messages', icon: 'chat' },
         { name: 'Audit Logs', path: '/admin/audit-logs', icon: 'history' },
-        { name: 'Notifications', path: '/admin/notifications', icon: 'notifications' },
+        { name: 'Admin Notifications', path: '/admin/notifications', icon: 'notifications' },
       ]
           case 'supervisor':
             return [
@@ -166,7 +178,7 @@ const navLinks = computed(() => {
         { name: 'Team Members', path: '/supervisor/team', icon: 'groups' },
         { name: 'Reports', path: '/supervisor/reports', icon: 'bar_chart' },
         { name: 'Messages', path: '/supervisor/messages', icon: 'chat' },
-        { name: 'Notifications', path: '/supervisor/notifications', icon: 'notifications' },
+        { name: 'Supervisor Notifications', path: '/supervisor/notifications', icon: 'notifications' },
       ]
 
           case 'employee':
