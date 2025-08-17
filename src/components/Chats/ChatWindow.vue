@@ -25,12 +25,11 @@
     >
       <input
         v-model="text"
-        class="flex-1 border rounded-full px-4 py-2 focus:outline-none focus:ring focus:ring-blue-200"
-        placeholder="Type a message..."
-      />
+        class="flex-1 border border-slate-700 rounded-full px-4 py-2 focus:outline-none focus:ring focus:ring-blue-200"
+        placeholder="Type a message..."/>
       <button 
         type="submit" 
-        class="bg-blue-500 font-bold text-white px-4 py-2 rounded-full hover:bg-blue-600 transition"
+        class="bg-blue-700 font-bold text-white px-4 py-2 rounded-full hover:bg-blue-600 transition"
       >
         Send
       </button>
@@ -57,7 +56,7 @@ function handleSend() {
   }
 }
 
-// 🔥 Watch messages and scroll down when they change
+// Watch messages and scroll down when they change
 watch(
   () => chatStore.messages,
   async () => {

@@ -16,7 +16,7 @@
     <div
       :class="[ 
         'max-w-md px-4 py-2 rounded-lg shadow relative',
-        isOwn ? 'bg-blue-500 font-bold text-white ml-auto' : 'bg-gray-200 text-gray-900'
+        isOwn ? 'bg-blue-800 font-bold text-white ml-auto' : 'bg-gray-200 text-gray-900'
       ]"
     >
       <p v-if="!isOwn" class="text-xs font-semibold text-gray-700 mb-1">

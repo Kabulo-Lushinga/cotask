@@ -39,9 +39,9 @@
     </div>
 
     <!-- Footer -->
-    <div class="p-4 border-t border-gray-200 shrink-0">
+    <div class="p-4 border-t border-gray-400 shrink-0">
       <button
-        class="w-full py-2 bg-blue-500 font-bold hover:bg-blue-600 text-white rounded-md transition"
+        class="w-full py-2 bg-blue-700 font-bold hover:bg-blue-600 text-white rounded-md transition"
         @click="$emit('new-conversation')">
         + New Chat
       </button>

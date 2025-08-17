@@ -2,7 +2,7 @@
 <template> 
   <div class="h-16 flex items-center justify-between px-4 border-b bg-white shadow-sm">
     <div>
-      <h2 class="font-bold text-gray-800 truncate">
+      <h2 class="font-bold text-base text-gray-800 truncate">
         {{ conversation?.name || 'Select a conversation' }}
       </h2>
       <p v-if="conversation" class="text-sm text-gray-500 truncate">
