@@ -9,7 +9,7 @@
       <div v-else class="bg-white p-4 shadow rounded">
         <h3 class="text-sm font-bold text-blue-900 mb-2">{{ notification.title }}</h3>
         <p class="text-sm text-gray-700 mb-2">{{ notification.message }}</p>
-        <p class="text-xs text-gray-500">Received: {{ formatDate(notification.createdAt) }}</p>
+        <p class="text-xs text-gray-500">Received on: {{ formatDate(notification.createdAt) }}</p>
 
         <!-- Related Task -->
         <div v-if="notification.task" class="mt-4">

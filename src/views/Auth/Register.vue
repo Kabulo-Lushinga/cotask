@@ -48,13 +48,11 @@
           type="password"
           placeholder="Confirm Password"
           class="w-full text-sm mb-4 p-2 border border-gray-500 rounded"
-          required
-        />
+          required/>
 
         <button
           type="submit"
-          class="w-full bg-slate-800 text-white p-2 rounded hover:bg-slate-900 transition mb-4"
-        >
+          class="w-full bg-slate-800 text-white p-2 rounded hover:bg-slate-900 transition mb-4">
           Register
         </button>
 

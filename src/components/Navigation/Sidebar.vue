@@ -167,7 +167,7 @@ const navLinks = computed(() => {
         { name: 'User Management', path: '/admin/users', icon: 'people' },
         { name: 'Task Management', path: '/admin/tasks/all', icon: 'task' },
         { name: 'Reports', path: '/admin/reports', icon: 'folder' },
-        { name: 'Messages', path: '/admin/messages', icon: 'chat' },
+        { name: 'Messages', path: 'admin/messages', icon: 'chat' },
         { name: 'Audit Logs', path: '/admin/audit-logs', icon: 'history' },
         { name: 'Admin Notifications', path: '/admin/notifications', icon: 'notifications' },
       ]
