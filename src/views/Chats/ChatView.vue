@@ -1,25 +1,25 @@
+<!--ChatView.vue-->
 <template>
-   
   <div class="flex h-screen bg-gray-100">
     
-    <!-- App Navigation Sidebar (fixed) -->
+    <!-- Sidebar -->
     <div class="text-sm w-16 md:w-20 lg:w-24 border-r border-gray-200 bg-white fixed left-0 top-0 h-full z-20">
       <Sidebar />
     </div>
-   
+  
 
-
-    <!-- Main Chat Wrapper (pushes everything after sidebar) -->
+    <!-- Main Chat Wrapper -->
     <div class="text-sm flex flex-1 ml-16 md:ml-18 lg:ml-22">
 
       <!-- Chat Sidebar -->
-      <div class="text-sm w-64 ml-48 border-r border-gray-200 bg-gray-50">
+      <div class="text-sm w-54 ml-48 border-r border-gray-200 bg-gray-50">
 
         <ChatSidebar />
       </div>
 
       <!-- Main Chat Area -->
       <div class="flex flex-col flex-1">
+         <!-- <div class="flex flex-col flex-1 ml-14"></div> -->
       <h2 class="text-xl font-bold ml-4 text-gray-800 mb-2 mt-6 ">Messages</h2>
 
         <!-- Header -->

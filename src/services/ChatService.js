@@ -1,7 +1,7 @@
 import api from './ApiService';
 
 export default class ChatService {
-  // 🧵 Conversations
+  // Conversations
 
   // Start a new conversation (1-on-1 or group)
   static async startConversation(payload) {
@@ -25,7 +25,7 @@ export default class ChatService {
     return await api.delete(`/chat/group/${conversationId}/leave`);
   }
 
-  // 💬 Messages
+  // Messages
 
   // Send a message to a conversation
   static async sendMessage(payload) {

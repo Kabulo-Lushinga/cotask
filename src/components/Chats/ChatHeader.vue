@@ -18,14 +18,13 @@
 <script setup>
 import { computed } from 'vue';
 import { useChatStore } from '../../stores/Chats/ChatStore';
-import { useUserStore } from '../../stores/Users/UserStore'
+import { useUserStore } from '../../stores/Users/UserStore';
 
 const chatStore = useChatStore();
 const userStore = useUserStore();
 
 const conversation = computed(() => chatStore.currentConversation);
 
-// Resolve participants into full user objects
 const participants = computed(() => {
   if (!conversation.value?.participants) return [];
   return conversation.value.participants.map(id =>
@@ -33,5 +32,4 @@ const participants = computed(() => {
   ).filter(Boolean);
 });
 </script>
-
 

@@ -47,10 +47,15 @@ const routes = [
   { path: '/supervisor', name: 'SupervisorDashboard', component: SupervisorDashboard, meta: { requiresAuth: true, allowedRoles: ['supervisor'] }},
   { path: '/employee', name: 'EmployeeDashboard', component: EmployeeDashboard, meta: { requiresAuth: true, allowedRoles: ['employee'] }},
 
-  // Centralized Messages route
+ // Centralized Messages route
   { path: '/admin/messages', component: Messages, meta: { requiresAuth: true, allowedRoles: ['admin'] }},
+  { path: '/admin/messages/:id', component: Messages, meta: { requiresAuth: true, allowedRoles: ['admin'] }},
+
   { path: '/supervisor/messages', component: Messages, meta: { requiresAuth: true, allowedRoles: ['supervisor'] }},
+  { path: '/supervisor/messages/:id', component: Messages, meta: { requiresAuth: true, allowedRoles: ['supervisor'] }},
+
   { path: '/employee/messages', component: Messages, meta: { requiresAuth: true, allowedRoles: ['employee'] }},
+  { path: '/employee/messages/:id', component: Messages, meta: { requiresAuth: true, allowedRoles: ['employee'] }},
 
   // Settings
   { path: '/settings/account', name: 'Settings', component: Settings, meta: { requiresAuth: true, allowedRoles: ['admin','supervisor','employee'] }},
