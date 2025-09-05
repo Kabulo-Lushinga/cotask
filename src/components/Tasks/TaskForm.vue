@@ -96,16 +96,15 @@
 
   </form>
 </template>
-
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useTaskStore } from '../../stores/Tasks/TaskStore'
 import { useUserStore } from '../../stores/Users/UserStore'
-import { useToast } from 'vue-toastification'
+import { useToastStore } from '../../stores/Toast'  // ✅ use global toast store
 
 const emit = defineEmits(['close'])
 const loading = ref(false)
-// const toast = useToast()
+const submitted = ref(false)
 
 const form = ref({
   title: '',
@@ -115,10 +114,9 @@ const form = ref({
   status: 'pending'
 })
 
-const submitted = ref(false)
-
 const taskStore = useTaskStore()
 const userStore = useUserStore()
+const toast = useToastStore()   // ✅ use global toast store
 const teamMembers = ref([])
 
 const getUserName = (id) => {
@@ -128,14 +126,11 @@ const getUserName = (id) => {
 
 onMounted(async () => {
   await userStore.fetchUsers()
-  console.log('All users:', userStore.users)
-  console.log('Logged in user:', userStore.user)
 
   // Admin can see everyone, supervisor only sees their team
-  teamMembers.value = userStore.users.filter((u) =>
-    userStore.user.role === 'admin' || u.supervisor_id === userStore.user.id
+  teamMembers.value = userStore.users.filter(
+    (u) => userStore.user.role === 'admin' || u.supervisor_id === userStore.user.id
   )
-  console.log('Filtered team members:', teamMembers.value)
 })
 
 const isFormValid = () => {
@@ -146,14 +141,16 @@ const submitTask = async () => {
   submitted.value = true
 
   if (!isFormValid()) {
-    toast.error('Please fill in all required fields.')
+    toast.triggerToast('Please fill in all required fields.', 'error')
     return
   }
 
   loading.value = true
   try {
     await taskStore.createTask(form.value)
-    toast.success('Task assigned')
+    toast.triggerToast('Task assigned successfully!', 'success')
+
+    // Reset form
     form.value = {
       title: '',
       description: '',
@@ -164,7 +161,7 @@ const submitTask = async () => {
     submitted.value = false
     emit('close')
   } catch (err) {
-    toast.error(taskStore.error || 'Failed to assign task')
+    toast.triggerToast(taskStore.error || 'Failed to assign task', 'error')
   } finally {
     loading.value = false
   }

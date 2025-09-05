@@ -9,10 +9,11 @@
 
   <!-- Sidebar -->
   <transition name="slide">
-    <aside
-      v-if="isOpen || isDesktop"
-      class="w-64 bg-slate-900 border-r h-screen fixed md:static z-50 text-white"
-    >
+   <aside
+  v-if="isOpen || isDesktop"
+  class="fixed md:static z-50 top-0 left-0 h-full w-64 bg-slate-900 text-white transform transition-transform duration-300 ease-in-out"
+  :class="isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
+>
       <!-- App Name -->
       <div class="p-6 border-b border-slate-700">
         <h1 class="text-xl font-bold tracking-wide">CoTask</h1>
@@ -36,29 +37,26 @@
         <ul class="space-y-1">
           <li v-for="item in navLinks" :key="item.name">
           <router-link
-  :to="item.path"
-  class="relative flex items-center px-6 py-2 text-sm rounded transition hover:bg-slate-800"
-  :class="isActive(item.path) ? 'bg-slate-700 font-semibold text-white' : 'text-white/90'"
-  @click="handleCloseOnMobile"
->
+            :to="item.path"
+            class="relative flex items-center px-6 py-2 text-sm rounded transition hover:bg-slate-800"
+            :class="isActive(item.path) ? 'bg-slate-700 font-semibold text-white' : 'text-white/90'"
+            @click="handleCloseOnMobile"
+          >
   <!-- Icon with optional badge -->
-  <span class="relative mr-3 flex items-center">
-    <span class="material-icons-outlined text-base">
-      {{ item.icon }}
-    </span>
-    <span
-      v-if="item.name === 'Notifications' && notificationStore.unreadCount > 0"
-      class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full z-20"
-    >
-      {{ notificationStore.unreadCount > 99 ? '99+' : notificationStore.unreadCount }}
-    </span>
-  </span>
+      <span class="relative mr-3 flex items-center">
+        <span class="material-icons-outlined text-base">
+          {{ item.icon }}
+        </span>
+        <span
+          v-if="item.name === 'Notifications' && notificationStore.unreadCount > 0"
+          class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full z-20"
+        >
+          {{ notificationStore.unreadCount > 99 ? '99+' : notificationStore.unreadCount }}
+        </span>
+      </span>
 
-  <!-- ✅ This was missing -->
-  <span>{{ item.name }}</span>
-</router-link>
-
-
+      <span>{{ item.name }}</span>
+    </router-link>
 
           </li>
         </ul>

@@ -69,24 +69,21 @@
 <script setup>
 import { ref } from 'vue'
 import { useAuthStore } from '../../stores/Auth/AuthStore'
+import { useToastStore } from '../../stores/Toast'
 import { useRouter } from 'vue-router'
 
 const name = ref('')
 const email = ref('')
 const password = ref('')
 const confirmPassword = ref('')
-const successMessage = ref('')
-const errorMessage = ref('')
 
 const auth = useAuthStore()
+const toast = useToastStore()
 const router = useRouter()
-const handleRegister = async () => {
-  successMessage.value = ''
-  errorMessage.value = ''
 
+const handleRegister = async () => {
   if (password.value !== confirmPassword.value) {
-    successMessage.value = ''
-    errorMessage.value = "Passwords don't match"
+    toast.triggerToast("Passwords don't match", 'error')
     return
   }
 
@@ -97,19 +94,20 @@ const handleRegister = async () => {
       password: password.value,
     })
 
-    errorMessage.value = '' // clear just in case
-    successMessage.value = 'Account created! Redirecting...'
+    toast.triggerToast('Account created! Redirecting...', 'success')
 
     setTimeout(() => {
       router.push(`/${auth.userRole}`)
     }, 1500)
   } catch (err) {
-    successMessage.value = '' // clear just in case
-    errorMessage.value = err?.response?.data?.error || err?.message || 'Registration failed.'
+    toast.triggerToast(
+      err?.response?.data?.error || err?.message || 'Registration failed.',
+      'error'
+    )
   }
 }
-
 </script>
+
 
 <style scoped>
 /* Tailwind handles all styling */

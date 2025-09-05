@@ -77,19 +77,13 @@ const router = useRouter();
 const searchQuery = ref('');
 const showNewChat = ref(false);
 
-// Open conversation and route
 function openChat(conv) {
-  chatStore.openConversation(conv); // update currentConversation in store
+  chatStore.openConversation(conv);
 
-  if (conv.isGroup) {
-    router.push(`/chats/group/${conv.id}`);
-  } else {
-    // For 1-to-1 chats: route by the *other participant’s id*
-    const recipient = conv.participants.find(p => p.id !== userStore.user.id);
-    if (recipient) {
-      router.push(`/chats/${recipient.id}`);
-    }
-  }
+  // Reset unread count when opening
+  conv.unreadCount = 0;
+
+  router.push(`/chats/${conv.id}`);
 }
 
 // Filter conversations based on search
@@ -105,12 +99,13 @@ const filteredConversations = computed(() => {
 // Helper: fallback to participant names if no group name
 function getConversationName(conv) {
   if (conv.name) return conv.name;
-  if (!conv.participants) return 'Conversation';
+  if (!conv.participants || conv.participants.length === 0) return 'Conversation';
   return conv.participants
     .filter(p => p.id !== userStore.user.id)
     .map(p => p.name || p.username)
     .join(', ');
 }
+
 
 // Time formatter for last message
 function formatTime(timestamp) {

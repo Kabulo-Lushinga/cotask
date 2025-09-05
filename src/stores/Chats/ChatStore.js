@@ -1,15 +1,17 @@
 import { defineStore } from 'pinia';
 import ChatService from '@/services/ChatService';
 import { io } from 'socket.io-client';
-import { useUserStore } from '@/stores/Users/UserStore'
+import { useUserStore } from '@/stores/Users/UserStore';
 
 export const useChatStore = defineStore('chat', {
   state: () => ({
-    conversations: [],
+    conversations: [],   // all groups + private
+    groups: [],
+    privateChats: [],
     currentConversation: null,
     messages: [],
-    loadingMessages: false,
     socket: null,
+    loadingMessages: false,
   }),
 
   actions: {
@@ -18,34 +20,57 @@ export const useChatStore = defineStore('chat', {
       if (this.socket) return;
       const userStore = useUserStore();
 
-      this.socket = io('http://localhost:3000', {
+      this.socket = io(import.meta.env.VITE_API_URL || 'http://localhost:3000', {
         withCredentials: true,
       });
 
-      // Register userId with server
       this.socket.emit('register', userStore.user.id);
 
-      // Listen for incoming messages
-      this.socket.on('new-message', (msg) => {
-        if (msg.conversationId === this.currentConversation?.id) {
-          this.messages.push(msg);
+      // Incoming message
+      this.socket.on('newMessage', (msg) => {
+        if (!msg?.conversationKey) return;
+
+        // Push into open chat
+        if (this.currentConversation?.conversationKey === msg.conversationKey) {
+          if (!this.messages.find(m => m.id === msg.id)) {
+            this.messages.push(msg);
+          }
         }
-        // Optionally update last message in sidebar
-        const convo = this.conversations.find(c => c.id === msg.conversationId);
-        if (convo) convo.lastMessage = msg;
+
+        // Update lastMessage in list
+        const convo = this.conversations.find(c => c.conversationKey === msg.conversationKey);
+        if (convo) {
+          convo.lastMessage = msg;
+          this.conversations = [
+            convo,
+            ...this.conversations.filter(c => c.conversationKey !== convo.conversationKey)
+          ];
+        }
       });
 
-      // Listen for new conversation events
-      this.socket.on('new-conversation', (convo) => {
-        this.conversations.push(convo);
+      // New conversation created
+      this.socket.on('newConversation', (convo) => {
+        if (!convo?.conversationKey) return;
+        if (!this.conversations.find(c => c.conversationKey === convo.conversationKey)) {
+          this.conversations.unshift(convo);
+        }
       });
     },
 
     // --- CONVERSATIONS ---
     async fetchConversations() {
       try {
-        const { data } = await ChatService.getUserConversations();
-        this.conversations = data;
+        const { groups, privateChats } = await ChatService.getUserConversations();
+        this.groups = groups || [];
+        this.privateChats = privateChats || [];
+        this.conversations = [...this.groups, ...this.privateChats];
+
+        // Sort by last message timestamp
+        this.conversations.sort((a, b) => {
+          const ta = a.lastMessage?.createdAt ? new Date(a.lastMessage.createdAt).getTime() : 0;
+          const tb = b.lastMessage?.createdAt ? new Date(b.lastMessage.createdAt).getTime() : 0;
+          return tb - ta;
+        });
       } catch (err) {
         console.error('Error fetching conversations:', err);
       }
@@ -53,10 +78,15 @@ export const useChatStore = defineStore('chat', {
 
     async startConversation(payload) {
       try {
-        const { data } = await ChatService.startConversation(payload);
-        this.conversations.push(data);
-        this.socket?.emit('joinConversation', data.id);
-        return data;
+        const convo = await ChatService.startConversation(payload);
+        if (!convo?.conversationKey) return null;
+
+        this.conversations.unshift(convo);
+        if (convo.type === 'group') this.groups.unshift(convo);
+        else this.privateChats.unshift(convo);
+
+        this.socket?.emit('joinChat', { conversationKey: convo.conversationKey });
+        return convo;
       } catch (err) {
         console.error('Error starting conversation:', err);
       }
@@ -64,24 +94,26 @@ export const useChatStore = defineStore('chat', {
 
     async addToGroup(payload) {
       try {
-        await ChatService.addToGroup(payload);
+        return await ChatService.addToGroup(payload);
       } catch (err) {
         console.error('Error adding to group:', err);
       }
     },
 
-    async leaveGroup(conversationId) {
+    async leaveGroup(groupId) {
       try {
-        await ChatService.leaveGroup(conversationId);
+        await ChatService.leaveGroup(groupId);
 
-        this.conversations = this.conversations.filter(c => c.id !== conversationId);
+        this.groups = this.groups.filter(g => g.id !== groupId);
+        this.conversations = this.conversations.filter(
+          c => !(c.type === 'group' && c.id === groupId)
+        );
 
-        if (this.currentConversation?.id === conversationId) {
+        if (this.currentConversation?.type === 'group' && this.currentConversation.id === groupId) {
+          this.socket?.emit('leaveChat', { conversationKey: this.currentConversation.conversationKey });
           this.currentConversation = null;
           this.messages = [];
         }
-
-        this.socket?.emit('leaveConversation', conversationId);
       } catch (err) {
         console.error('Error leaving group:', err);
       }
@@ -93,11 +125,12 @@ export const useChatStore = defineStore('chat', {
         this.currentConversation = convo;
         this.loadingMessages = true;
 
-        // Join socket room
-        this.socket?.emit('joinConversation', convo.id);
+        if (convo?.conversationKey) {
+          this.socket?.emit('joinChat', { conversationKey: convo.conversationKey });
+        }
 
-        const { data } = await ChatService.getMessages(convo.id);
-        this.messages = data;
+        const messages = await ChatService.getMessages(convo.id, convo.type);
+        this.messages = messages || [];
       } catch (err) {
         console.error('Error opening conversation:', err);
       } finally {
@@ -105,19 +138,36 @@ export const useChatStore = defineStore('chat', {
       }
     },
 
+    async closeCurrentConversation() {
+      if (!this.currentConversation) return;
+      this.socket?.emit('leaveChat', { conversationKey: this.currentConversation.conversationKey });
+      this.currentConversation = null;
+      this.messages = [];
+    },
+
     async sendMessage(content) {
       if (!this.currentConversation) return;
       try {
-        const payload = {
-          conversationId: this.currentConversation.id,
-          content,
-        };
-        const { data } = await ChatService.sendMessage(payload);
+        const payload =
+          this.currentConversation.type === 'group'
+            ? { groupId: this.currentConversation.id, content }
+            : { receiverId: this.currentConversation.id, content };
 
-        this.messages.push(data);
+        const msg = await ChatService.sendMessage(payload);
+        if (!msg) return;
 
-        // Also emit via socket
-        this.socket?.emit('sendMessage', data);
+        if (!this.messages.find(m => m.id === msg.id)) {
+          this.messages.push(msg);
+        }
+
+        const convo = this.conversations.find(c => c.conversationKey === msg.conversationKey);
+        if (convo) {
+          convo.lastMessage = msg;
+          this.conversations = [
+            convo,
+            ...this.conversations.filter(c => c.conversationKey !== convo.conversationKey)
+          ];
+        }
       } catch (err) {
         console.error('Error sending message:', err);
       }

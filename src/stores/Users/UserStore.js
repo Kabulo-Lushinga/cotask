@@ -1,6 +1,9 @@
 // src/stores/UserStore.js
 import { defineStore } from 'pinia'
 import api from '@/services/ApiService'
+import UserService from '@/services/UserService' // ✅ import UserService
+import { useAuthStore } from '@/stores/Auth/AuthStore' // ✅ import AuthStore
+
 
 export const useUserStore = defineStore('user', {
   state: () => ({
@@ -37,10 +40,7 @@ export const useUserStore = defineStore('user', {
     async createUser(userData) {
       try {
         const res = await api.post('/admin/users', userData)
-
-        // Ensure only the user object is added to your users list, not the entire response
         this.users.push(res.data.user) 
-
         return res.data
       } catch (err) {
         this.error = err.response?.data?.message || 'Failed to create user'
@@ -73,6 +73,26 @@ export const useUserStore = defineStore('user', {
       } catch (err) {
         console.error('Deletion failed:', err.response?.data?.message || err.message)
       }
-    }
-  }
+    },
+
+    // ✅ Update logged-in user's full name
+    async changeUserName(fullName) {
+      const auth = useAuthStore() 
+      try {
+        const res = await UserService.updateUserName(fullName)
+
+        // update local user in store
+        this.user.name = res.data.user.name  
+        auth.user.name = res.data.user.name
+
+        return { success: true, message: res.data.message }
+      } catch (err) {
+        console.error('changeUserName error:', err)
+        return {
+          success: false,
+          message: err.response?.data?.message || 'Update failed',
+        }
+      }
+    },
+  },
 })

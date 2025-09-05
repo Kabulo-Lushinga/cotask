@@ -114,29 +114,25 @@
     </div>
   </div>
 </template>
-
 <script setup>
 import { ref, watch, computed, onMounted } from 'vue'
 import Sidebar from '../../components/Navigation/Sidebar.vue'
 import { useTaskStore } from '../../stores/Tasks/TaskStore'
 import TaskForm from '../../components/Tasks/TaskForm.vue'
+import { useToastStore } from '../../stores/Toast'
 
 const taskStore = useTaskStore()
+const toast = useToastStore()
+
 const showForm = ref(false)
-const emit = defineEmits(['close'])
-// const formatDate = date => new Date(date).toLocaleDateString()
-
-
 const searchQuery = ref('')
 const currentPage = ref(1)
 
 const fetchTasks = async () => {
   try {
-  await taskStore.fetchTasks(currentPage.value, 10, searchQuery.value)
-  } 
-  catch (err) {
-    // toast.error('Failed to load tasks')
-    console.error('Failed to fetch tasks')
+    await taskStore.fetchTasks(currentPage.value, 10, searchQuery.value)
+  } catch (err) {
+    toast.triggerToast('Failed to load tasks', 'error')
   }
 }
 
@@ -145,11 +141,10 @@ const deleteTask = async (taskId) => {
 
   try {
     await taskStore.deleteTask(taskId)
-    // toast.success('Task deleted')
+    toast.triggerToast('Task deleted successfully', 'success')
     fetchTasks()
   } catch (err) {
-    // toast.error('Could not delete task')
-    console.error('Could not delete task')
+    toast.triggerToast('Could not delete task', 'error')
   }
 }
 

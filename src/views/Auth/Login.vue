@@ -1,10 +1,10 @@
 <template>
   <div class="flex flex-col items-center justify-center min-h-screen bg-cover bg-center" style="background-image: url('/images/bg.jpg')">
     
-    <!-- 👋 Welcome Heading OUTSIDE the card -->
+    <!-- Welcome Heading -->
     <h2 class="text-center text-3xl font-bold drop-shadow mb-8">Welcome to CoTask</h2>
     
-    <!-- 💳 Login Card -->
+    <!-- Login Card -->
     <div class="bg-white/80 backdrop-blur-md p-10 rounded-xl shadow-2xl w-full max-w-xl border border-gray-300">
       <h3 class="text-center text-2xl font-semibold mb-6 text-gray-700">Login</h3>
 
@@ -56,39 +56,38 @@
   </div>
 </template>
 
-
 <script setup>
 import { ref } from 'vue'
 import { useAuthStore } from '../../stores/Auth/AuthStore'
 import { useRouter } from 'vue-router'
+import { useToastStore } from '../../stores/Toast'
 
-const email = ref('');
-const password = ref('');
-const auth = useAuthStore();
-const router = useRouter();
+const email = ref('')
+const password = ref('')
+const auth = useAuthStore()
+const router = useRouter()
+const toast = useToastStore()
 
 const handleLogin = async () => {
   try {
-    await auth.login({ email: email.value, password: password.value });
-    router.push(`/${auth.userRole}`);
+    await auth.login({ email: email.value, password: password.value })
+    toast.triggerToast('Login successful!', 'success')
+    router.push(`/${auth.userRole}`)
   } catch (err) {
-    console.error('Login error:', err);
-    const message = err?.response?.data?.message || err?.message || 'Login failed';
-    alert(`Login failed: ${message}`);
+    console.error('Login error:', err)
+    const message = err?.response?.data?.message || err?.message || 'Login failed'
+    toast.triggerToast(message, 'error')
   }
-};
+}
 
 const loginWithGoogle = async () => {
   try {
-    await auth.loginWithGoogle();
-    router.push(`/${auth.userRole}`);
+    await auth.loginWithGoogle()
+    toast.triggerToast('Login with Google successful!', 'success')
+    router.push(`/${auth.userRole}`)
   } catch (err) {
-    alert('Google login failed: ' + (err.response?.data?.message || err.message));
+    const message = err?.response?.data?.message || err?.message || 'Google login failed'
+    toast.triggerToast(message, 'error')
   }
-};
-
+}
 </script>
-
-<style scoped>
-/* No custom styles needed; Tailwind utility classes are used directly in the template */
-</style>

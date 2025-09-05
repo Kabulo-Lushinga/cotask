@@ -51,7 +51,6 @@
     </div>
   </div>
 </template>
-
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useChatStore } from '../../stores/Chats/ChatStore';
@@ -68,7 +67,8 @@ const activeTab = ref('users'); // users | groups
 
 onMounted(() => {
   userStore.fetchUsers();
-  chatStore.fetchGroups(); // 👈 make sure you have this in your store
+  // If you have groups fetching, make sure it's defined in the store
+  // chatStore.fetchGroups(); 
 });
 
 const filteredList = computed(() => {
@@ -78,26 +78,29 @@ const filteredList = computed(() => {
     item.name.toLowerCase().includes(searchQuery.value.toLowerCase())
   );
 });
-
 async function selectParticipant(item) {
   try {
     let convo;
 
-    if (activeTab.value === 'users') {
-      convo = await chatStore.startConversation({ participantIds: [item.id] });
+    if (activeTab.value === "users") {
+      convo = await chatStore.openOrCreateConversation(item.id);
     } else {
-      convo = await chatStore.startConversation({ groupId: item.id });
+      convo = item;
+      await chatStore.openConversation(convo);
     }
 
-    chatStore.openConversation(convo);
+    if (!convo) {
+      console.error("No conversation was returned!");
+      return;
+    }
 
-    const currentUser = JSON.parse(localStorage.getItem("user"));
-    const role = currentUser?.role || "employee";
+    // ✅ Use consistent routing with ChatSidebar
+    router.push(`/chats/${convo.id}`);
 
-    router.push(`/${role}/messages/${convo.id}`);
-    emit('close');
+    emit("close");
   } catch (e) {
-    console.error("Failed to start conversation", e);
+    console.error("Failed to open conversation", e);
   }
 }
+
 </script>

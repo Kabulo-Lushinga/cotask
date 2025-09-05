@@ -12,4 +12,9 @@ export default class UserService {
   static async getUser(id) {
     return await api.get(`/users/${id}`)
   }
+  
+
+  static async updateUserName(fullName) {
+    return await api.patch('/user/editname', { fullName })
+  }
 }
