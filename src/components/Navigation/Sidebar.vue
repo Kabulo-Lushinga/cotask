@@ -6,18 +6,28 @@
     </button>
   </div>
 
-  <!-- Sidebar -->
-  <transition name="slide">
-   <aside
-  v-if="isOpen || isDesktop"
-  class="fixed md:static z-50 top-0 left-0 h-full w-64 bg-slate-900 text-white transform transition-transform duration-300 ease-in-out"
-  :class="isOpen || isDesktop ?'translate-x-0' : '-translate-x-full md:translate-x-0'"
->
-      <!-- App Name -->
-      <div class="p-6 border-b border-slate-700">
-        <h1 class="text-xl font-bold tracking-wide">CoTask</h1>
-      </div>
+<!-- Overlay (only on mobile) -->
+<div
+  v-if="isOpen && !isDesktop"
+  class="fixed inset-0 bg-black bg-opacity-40 z-40"
+  @click="isOpen = false"
+></div>
 
+  <!-- Sidebar -->
+<transition name="slide">
+  <aside
+    v-if="isOpen || isDesktop"
+    class="fixed md:static z-50 top-0 left-0 h-full w-56 bg-slate-900 text-white transform transition-transform duration-300 ease-in-out" 
+    :class="isOpen || isDesktop ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
+  >
+    <!-- App Name + Close Button -->
+    <div class="p-6 border-b border-slate-700 flex items-center justify-between">
+      <h1 class="text-xl font-bold tracking-wide">CoTask</h1>
+      <!-- Close icon (only on mobile) -->
+      <button v-if="!isDesktop" @click="isOpen = false" class="text-white hover:text-blue-400">
+        <span class="material-icons-outlined">close</span>
+      </button>
+    </div>
       <!-- User Info -->
       <div class="p-4 border-b border-slate-700 flex items-center gap-3">
         <img
