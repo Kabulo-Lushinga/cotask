@@ -3,7 +3,7 @@
   <div class="flex h-screen bg-gray-50">
     <Sidebar />
 
-    <div class="flex-1 flex flex-col p-6 overflow-auto">
+    <div class="flex-1 flex flex-col pt-12 p-3 md:p-6 overflow-auto">
       <h1 class="text-xl font-bold text-gray-800 mb-2">User Management</h1>
       <p class="text-gray-500 mb-6">Manage all users in the system</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
