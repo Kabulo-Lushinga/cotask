@@ -1,9 +1,8 @@
 <template>
   <!-- Mobile Header -->
-  <div class="md:hidden bg-slate-900 text-white p-4 flex justify-between items-center">
-    <h1 class="text-xl font-bold">CoTask</h1>
+  <div class="md:hidden absolute text-black flex justify-between items-center">
     <button @click="isOpen = !isOpen" class="text-white">
-      <span class="material-icons-outlined text-3xl">menu</span>
+      <span class="material-icons-outlined text-slate-700 p-2 top-0 text-4xl">menu</span>
     </button>
   </div>
 
@@ -12,7 +11,7 @@
    <aside
   v-if="isOpen || isDesktop"
   class="fixed md:static z-50 top-0 left-0 h-full w-64 bg-slate-900 text-white transform transition-transform duration-300 ease-in-out"
-  :class="isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
+  :class="isOpen || isDesktop ?'translate-x-0' : '-translate-x-full md:translate-x-0'"
 >
       <!-- App Name -->
       <div class="p-6 border-b border-slate-700">
@@ -131,7 +130,11 @@ const avatar = computed(() =>
 )
 const handleResize = () => {
   isDesktop.value = window.innerWidth >= 768
-  if (isDesktop.value) isOpen.value = true
+  if (isDesktop.value) {
+    isOpen.value = true // keep sidebar open on desktop
+  } else {
+    isOpen.value = false // hide sidebar on mobile
+  }
 }
 onMounted(() => {
   window.addEventListener('resize', handleResize)

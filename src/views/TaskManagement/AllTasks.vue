@@ -4,7 +4,7 @@
     <Sidebar class="w-64 bg-white border-r" />
 
     <!-- Main Content Area -->
-    <div class="flex-1 overflow-y-auto p-6">
+    <div class="flex-1 pt-12 p-3 md:p-6 overflow-auto">
       <h2 class="text-xl font-bold text-gray-800 mb-2">All Tasks</h2>
 
       <!-- Search & Controls -->

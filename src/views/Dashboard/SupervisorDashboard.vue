@@ -3,7 +3,7 @@
     <Sidebar />
     <div class="flex-1 flex flex-col">
       <Topbar />
-      <main class="p-6">
+      <main class="pt-12 p-3 md:p-6 overflow-auto">
         <h1 class="text-2xl font-bold text-gray-800 mb-4">Supervisor Dashboard</h1>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

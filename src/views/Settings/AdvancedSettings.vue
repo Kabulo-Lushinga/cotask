@@ -3,7 +3,7 @@
     <Sidebar />
 
     <div class="flex-1 flex flex-col">
-      <main class="p-6 overflow-auto">
+      <main class="pt-12 p-3 md:p-6 overflow-auto">
         <h1 class="text-base font-bold text-gray-800 mb-4">Account Settings</h1>
         <div class="max-w-xl bg-white p-6 rounded-lg shadow border">
           <h2 class="text-sm font-semibold mb-4">Edit Name</h2>

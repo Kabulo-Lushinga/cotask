@@ -3,7 +3,7 @@
     <Sidebar />
 
     <div class="flex-1 flex flex-col">
-      <main class="p-6 overflow-auto">
+      <main class="pt-12 p-3 md:p-6 overflow-auto">
         <!-- Greeting -->
         <h1 class="text-xl font-bold text-gray-800 mb-2">
           Welcome, {{ auth.user?.name || 'Admin' }}
@@ -104,8 +104,6 @@ import { useUserStore } from '../../stores/Users/UserStore'
 import { useTaskStore } from '../../stores/Tasks/TaskStore'
 import { useNotificationStore } from '../../stores/Notifications/NotificationsStore'
 import Notifications from '../../components/Notifications/NotificationCard.vue'  
-
-
 
 const auth = useAuthStore()
 const userStore = useUserStore()

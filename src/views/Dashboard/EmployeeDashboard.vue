@@ -2,7 +2,7 @@
   <div class="flex h-screen bg-gray-50">
     <Sidebar />
     <div class="flex-1 overflow-y-auto">
-      <main class="p-6">
+      <main class="pt-12 p-3 md:p-6 overflow-auto">
         <h1 class="text-xl font-bold text-gray-800 mb-2">Welcome, {{ user?.name || 'Employee' }}</h1>
          <p class="text-blue-500 font-bold mb-4">Employee Dashboard</p>
 

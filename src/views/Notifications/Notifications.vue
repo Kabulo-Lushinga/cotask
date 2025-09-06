@@ -4,7 +4,7 @@
     <Sidebar />
 
     <!-- Main Content -->
-    <main class="flex-1 p-6 overflow-y-auto">
+    <main class="flex-1 pt-12 p-3 md:p-6 overflow-auto">
       <h2 class="text-xl font-bold text-gray-800 mb-2">Notifications</h2>
 
       <!-- Loading State -->

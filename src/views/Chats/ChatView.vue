@@ -6,7 +6,6 @@
     <div class="text-sm w-16 md:w-20 lg:w-24 border-r border-gray-200 bg-white fixed left-0 top-0 h-full z-20">
       <Sidebar />
     </div>
-  
 
     <!-- Main Chat Wrapper -->
     <div class="text-sm flex flex-1 ml-16 md:ml-18 lg:ml-22">
@@ -19,7 +18,7 @@
 
       <!-- Main Chat Area -->
       <div class="flex flex-col flex-1">
-         <!-- <div class="flex flex-col flex-1 ml-14"></div> -->
+      <!-- <div class="flex flex-col flex-1 ml-14"></div> -->
       <h2 class="text-xl font-bold ml-4 text-gray-800 mb-2 mt-6 ">Messages</h2>
 
         <!-- Header -->
@@ -34,25 +33,6 @@
 
         <!-- Chat Messages -->
         <ChatWindow class="flex-1 overflow-y-auto" />
-
-        <!-- Input -->
-        <!-- <div class="border-t border-gray-300 p-4 bg-white">
-          <div class="flex items-center gap-2">
-            <input
-              v-model="newMessage"
-              type="text"
-              placeholder="Type a message..."
-              class="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring focus:border-blue-400"
-              @keyup.enter="sendMessage"
-            />
-            <button
-              @click="sendMessage"
-              class="text-sm font-bold bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
-            >
-              Send
-            </button>
-          </div>
-        </div> -->
       </div>
     </div>
   </div>
