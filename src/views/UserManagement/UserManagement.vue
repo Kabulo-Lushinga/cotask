@@ -28,8 +28,6 @@
           </div>
         </div>
 
-
-
       <div class="bg-white border shadow p-6 rounded-lg">
         <h2 class="font-semibold mb-4">All Employees</h2>
 

@@ -1,7 +1,5 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-// import ToastPlugin from 'vue-toast-notification'
-
 import Toast, { POSITION } from 'vue-toastification'
 import router from './router'
 import { createPinia } from 'pinia'
@@ -9,8 +7,14 @@ import './assets/main.css'
 
 const app = createApp(App)
 app.use(createPinia())
+
+// Clear auth data on fresh dev run
+if (import.meta.env.DEV) {
+  localStorage.removeItem('token')
+  localStorage.removeItem('user')
+}
+
 app.use(router)
-// app.use(ToastPlugin)
 app.use(Toast, {
   position: POSITION.BOTTOM_RIGHT,
   timeout: 5000,
@@ -22,4 +26,5 @@ app.use(Toast, {
   hideProgressBar: false,
   progress: 'bar',
 })
+
 app.mount('#app')
